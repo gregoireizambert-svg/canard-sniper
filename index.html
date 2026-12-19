@@ -891,9 +891,12 @@ function meteo(c){
 }
 function scene(c,lun){
   c.drawImage(bg,0,0,W,H);vie(c);
-  if(S.U.slow)for(let x=bw+130;x<W;x+=74)el(c,'#f0a92acc',x,G+4,22+4*S.U.slow,3+S.U.slow*.6);
-  if(S.tas>0){const x=tasX();el(c,'#a85b22',x,G+2,12+S.tas,5);el(c,'#e3a04f',x-2,G-1,8+S.tas*.8,4+S.tas*.35);for(let i=0;i<5;i++)el(c,'#fbe0ab',x-10+i*5,G-3-(i%2)*3,1.6,1.3)}
-  for(let i=0;i<S.pieges;i++){const x=etal()+126+i*25;c.fillStyle='#b27a47';rr(c,x-10,G-2,21,5,1.5);c.fill();c.strokeStyle='#5f6e7a';c.lineWidth=2;c.beginPath();c.arc(x+4,G-2,7,Math.PI,0);c.stroke();el(c,'#ffc857',x-6,G-4,3,2.2)}
+  /* dans le train, pas de trottoir : le miel coule sur les rails, et les pièges et les miettes roulent sur de petits wagons plats accrochés au train */
+  const pl=gar()?10:0,plat=(x,w)=>{for(const k of[8,w-8]){boule(c,'#3a4256',x+k,G-4,5.5);el(c,'#9aa4b8',x+k,G-4,2,2)}RR(c,x,G-14,w,7,2,dl(c,0,G-14,0,G-7,'#c98a52','#7a4a26'));R4(c,x-6,G-11,6,2,'#3a4256')};
+  if(S.U.slow)for(let x=bw+130;x<W;x+=74)if(gar()){el(c,'#f0a92acc',x,G-10,18+4*S.U.slow,2.4+S.U.slow*.4);el(c,'#f0a92aaa',x+6,G-5,3,5)}else el(c,'#f0a92acc',x,G+4,22+4*S.U.slow,3+S.U.slow*.6);
+  if(S.tas>0){const x=tasX();if(pl)plat(x-26,52);el(c,'#a85b22',x,G+2-pl,12+S.tas,5);el(c,'#e3a04f',x-2,G-1-pl,8+S.tas*.8,4+S.tas*.35);for(let i=0;i<5;i++)el(c,'#fbe0ab',x-10+i*5,G-3-pl-(i%2)*3,1.6,1.3)}
+  if(pl&&S.pieges>0)plat(etal()+110,S.pieges*25+12);
+  for(let i=0;i<S.pieges;i++){const x=etal()+126+i*25,y=G-2-pl;c.fillStyle='#b27a47';rr(c,x-10,y,21,5,1.5);c.fill();c.strokeStyle='#5f6e7a';c.lineWidth=2;c.beginPath();c.arc(x+4,y,7,Math.PI,0);c.stroke();el(c,'#ffc857',x-6,y-2,3,2.2)}
   for(let i=0;i<S.pains;i++){const s=slot(i);lot(c,s.x,s.y)}
   for(const r of Rb)lot(c,r.x,r.y,r.a);
   if(st==='intro'&&!lun&&S.niv)heros(c);
@@ -1939,7 +1942,8 @@ const halo=(c,x,y,r,f,a='cc')=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.ad
 const alea=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 /* fenêtres de l'étage : mêmes positions que les poussins */
 const nfen=()=>bw>=200?3:2,etages=()=>TH>300?2:1,fenX=f=>{const n=nfen();return{x:16+f*(bw-30)/n,w:(bw-30)/n-20}},fenY=e=>G-250-e*86;
-const posteP=i=>{const n=nfen(),k=n*etages();if(i<k){const e=i/n|0,f=n-1-i%n,{x,w}=fenX(f);return{x:x+w/2-2,y:fenY(e)+71,s:Math.min(1.15,w/44),fen:1,yf:fenY(e)}}const j=i-k;return PORT&&k<4?{x:20+j*44,y:G+10,s:1.05}:{x:PORT?16:16+j*24,y:G-TH-12,s:.95}};
+const posteP=i=>{const n=nfen(),k=n*etages();if(i<k){const e=i/n|0,f=n-1-i%n,{x,w}=fenX(f);return{x:x+w/2-2,y:fenY(e)+71,s:Math.min(1.15,w/44),fen:1,yf:fenY(e)}}const j=i-k;if(gar())return{x:PORT?8+j*21:16+j*24,y:G-TH-12,s:PORT?.82:.95}; // dans le train : jamais par terre, sur le toit du wagon
+  return PORT&&k<4?{x:20+j*44,y:G+10,s:1.05}:{x:PORT?16:16+j*24,y:G-TH-12,s:.95}};
 function fenetre(c,x,y,w,Q,nuit,mer){
   const g=dl(c,0,y+20,0,y+78,nuit?'#ffd98a':'#9fd4ea',nuit?'#f0a24a':'#4f8fb0',nuit?'#b5642a':'#2c5c7c');
   RR(c,x-5,y+14,w+10,68,mer?9:4,'#fffaf0');RR(c,x-5,y+14,w+10,68,mer?9:4,dl(c,x,0,x+w,0,'#ffffff00','#00000022'));RR(c,x,y+19,w,60,mer?6:2,fon(Q.o,.2));RR(c,x+1.5,y+20.5,w-3,57,mer?5:1,g);
