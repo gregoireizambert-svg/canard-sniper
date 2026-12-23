@@ -2746,12 +2746,12 @@ const DEPART=Date.UTC(2026,11,18,23),trainPret=()=>Date.now()>=DEPART;
    pont (vent, des voleurs grimpent sous le pont), croise (un train passe en face, cache la vue, des voleurs sautent de ses wagons),
    montee (le train ralentit, voleurs plus lents), descente (le train file, voleurs plus rapides), foret (des sapins passent devant),
    orage (nuit noire, les éclairs montrent tout), village (des voleurs sautent des toits). La gare de Noël garde les anciens. ---------- */
-const SCN={pont:{t:'Le grand pont ! Attention au vent',r:['vent']},croise:{t:'Un train arrive en face !'},montee:{t:'Ça monte ! Le train ralentit',tv:.5,inc:-.06,v:.8},descente:{t:'Ça descend ! Accroche-toi',tv:1.7,inc:.06,v:1.35},
+const SCN={pont:{t:'Le grand pont ! Attention au vent',r:['vent']},croise:{t:'Un train arrive en face !'},montee:{t:'Ça monte ! Le train ralentit',tv:.5,inc:-.1,v:.8},descente:{t:'Ça descend ! Accroche-toi',tv:1.7,inc:.1,v:1.35},
   foret:{t:'La forêt : ouvre l’œil !'},orage:{t:'L’orage gronde !',r:['nuit']},village:{t:'On traverse un village !'}};
 function sceneSp(e,o){const s=gareS(),k=SCN[s];if(!k||o.boss)return;if(k.v)e.v*=k.v;if(o.vol||e.sous)return;
   if(s==='village'&&Math.random()<.45){e.x=rnd(W*.55,W-30);e.y=G-rnd(190,240);e.chute=1}else if(s==='pont'&&Math.random()<.4){e.x=rnd(W*.55,W-30);e.y=G+70;e.monte=1}}
 /* des voleurs sautent du train d'en face */
-function sautT(){const l=gareE().filter(t=>!ESP[t].vol&&!ESP[t].boss);if(!l.length)return;for(let i=0;i<2;i++){const e=spawn(pick(l));e.x=Tn.cx+60+i*150;if(e.x>W-20)e.x=W-30-i*60;e.y=G-175;e.chute=1}}
+function sautT(){const l=gareE().filter(t=>!ESP[t].vol&&!ESP[t].boss);if(!l.length)return;for(let i=0;i<2;i++){const e=spawn(pick(l));e.x=Tn.cx-120-i*230;if(e.x<bw+140)e.x=bw+140+i*90;e.y=G-175;e.chute=1}}
 const gareS=()=>L().sc[S.vg-1]||'rail',gareE=()=>gareS()==='quai'?L().eq:L().e;
 const gareR=()=>{const s=gareS(),r=L().r;return s==='tunnel'?['tunnel','nuit',...r.filter(k=>!['tunnel','virage'].includes(k))]:[...new Set([...r.filter(k=>k!=='tunnel'&&(k!=='virage'||s!=='quai')),...(SCN[s]?.r||[])])]};
 /* ---------- Le train : x distance parcourue, v vitesse, q place de la gare (null : pas de gare), tl et tr bords du tunnel ---------- */
@@ -2775,7 +2775,7 @@ function majTrain(dt,J,act){
   Tn.inc+=((calm?0:Tn.vi*.035+(SCN[gareS()]?.inc||0))-Tn.inc)*Math.min(1,dt*2.4);
   /* orage : un éclair toutes les 3 ou 4 secondes ; croisement : un train passe en face toutes les 5 à 8 secondes */
   const s=gareS();if(s==='orage'&&J){Tn.et=(Tn.et??2)-dt;if(Tn.ecl>0)Tn.ecl-=dt;if(Tn.et<0){Tn.ecl=.45;Tn.et=rnd(2.6,4.4);Tn.bx=rnd(bw+80,W-40);sfx('boum')}}else Tn.ecl=0;
-  if(s==='croise'&&J&&!Cb){if(Tn.cx==null){Tn.ct=(Tn.ct??2.5)-dt;if(Tn.ct<0){Tn.cx=W+60;Tn.cs=0;sfx('train')}}else{Tn.cx-=1100*dt;if(!Tn.cs&&Tn.cx<W*.62){Tn.cs=1;sautT()}if(Tn.cx<-1000){Tn.cx=null;Tn.ct=rnd(5,8)}}}else Tn.cx=null;
+  if(s==='croise'&&J&&!Cb){if(Tn.cx==null){Tn.ct=(Tn.ct??2.5)-dt;if(Tn.ct<0){Tn.cx=-60;Tn.cs=0;sfx('train')}}else{Tn.cx+=(900+Tn.v)*dt;if(!Tn.cs&&Tn.cx>W*.7){Tn.cs=1;sautT()}if(Tn.cx>W+1100){Tn.cx=null;Tn.ct=rnd(5,8)}}}else Tn.cx=null;
 }
 /* la draisine se casse au premier tir */
 function resteT(e){if(e.t==='doudoune'){e.t='pigeon';e.hp=Math.min(e.hp,1+(S.vg>7?1:0));e.mx=Math.max(e.hp,1);e.v=80;e.y=e.y0=G-ESP.pigeon.sol;e.pts=40;plumes(e.x,e.y-6,calm?8:18,['#ffffff','#f2f6ff','#ff8a4a','#2fa3a0']);txt('Pfffiou !',e.x,e.y-50,'#fff3dc',16);sfx('vent');return}
@@ -2969,20 +2969,24 @@ DES.renard=(c,e)=>jeuA(c,'renard',e.ph*1.3);DES.ours=(c,e)=>jeuA(c,'ours',e.ph*.
 /* ---------- Les passages du train : dessins ---------- */
 /* le ravin sous le grand pont : le village disparaît, on voit le fond de la vallée et sa rivière */
 function ravinT(c,Z){const h=Math.min(260,G*.5),g=c.createLinearGradient(0,G-h,0,G);g.addColorStop(0,fon(Z.s[0],.1)+'00');g.addColorStop(.3,fon(Z.s[0],.12));g.addColorStop(.6,fon(Z.s[0],.25));g.addColorStop(1,'#05060f');c.fillStyle=g;c.fillRect(-20,G-h,W+40,h);
-  const o=((-Tn.x*.3)%340+340)%340;for(let x=o-340;x<W+340;x+=340){fp(c,mix(Z.r[2],'#20203a',.4),`M${x-170},${G} L${x-60},${G-h*.5} L${x+10},${G-h*.32} L${x+120},${G-h*.62} L${x+250},${G}Z`);fp(c,'#f2f6ff',`M${x-60},${G-h*.5} L${x-40},${G-h*.44} L${x-74},${G-h*.45}Z M${x+120},${G-h*.62} L${x+146},${G-h*.54} L${x+100},${G-h*.55}Z`)}
+  const o=((Tn.x*.3)%340+340)%340; // le décor défile vers la droite, comme les railsfor(let x=o-340;x<W+340;x+=340){fp(c,mix(Z.r[2],'#20203a',.4),`M${x-170},${G} L${x-60},${G-h*.5} L${x+10},${G-h*.32} L${x+120},${G-h*.62} L${x+250},${G}Z`);fp(c,'#f2f6ff',`M${x-60},${G-h*.5} L${x-40},${G-h*.44} L${x-74},${G-h*.45}Z M${x+120},${G-h*.62} L${x+146},${G-h*.54} L${x+100},${G-h*.55}Z`)}
   for(const s of[0,1]){const X=s?W+20:-20,k=s?-1:1;fp(c,mix(Z.r[1],Z.s[1],.3),`M${X},${G-h-10} L${X+k*70},${G-h+30} L${X+k*40},${G} L${X},${G}Z`)}
   sp(c,'#4f9cd0',12,`M-20,${G-26} C${W*.3},${G-42} ${W*.6},${G-14} ${W+20},${G-34}`);sp(c,'#c8ecff',3,`M-20,${G-30} C${W*.3},${G-46} ${W*.6},${G-18} ${W+20},${G-38}`)}
 /* le tablier du pont : des poutres en treillis le long des rails */
-function pontT(c){const o=((-Tn.x)%90+90)%90,y0=G-96,y1=G-24;R4(c,-10,y0-6,W+20,9,'#4a5068');R4(c,-10,y0-6,W+20,3,'#8a92ac');for(let x=o-90;x<W+90;x+=90){sp(c,'#3a4058',7,`M${x},${y1} L${x+45},${y0} L${x+90},${y1}`);sp(c,'#7f88a4',2.4,`M${x},${y1-2} L${x+45},${y0+2} L${x+90},${y1-2}`);R4(c,x-4,y0,8,y1-y0,'#4a5068')}
-  for(let x=(o*1.0)-90;x<W+90;x+=90){R4(c,x+38,G-22,14,80,'#3a4058')}}
+function pontT(c){const o=((Tn.x)%90+90)%90,y0=G-96,y1=G-24;R4(c,-10,y0-6,W+20,9,'#4a5068');R4(c,-10,y0-6,W+20,3,'#8a92ac');for(let x=o-90;x<W+90;x+=90){sp(c,'#3a4058',7,`M${x},${y1} L${x+45},${y0} L${x+90},${y1}`);sp(c,'#7f88a4',2.4,`M${x},${y1-2} L${x+45},${y0+2} L${x+90},${y1-2}`);R4(c,x-4,y0,8,y1-y0,'#4a5068')}
+  /* sous le pont, le vide du ravin et les piliers */
+  const g=c.createLinearGradient(0,G+2,0,H);g.addColorStop(0,'#1a1c34');g.addColorStop(1,'#05060f');c.fillStyle=g;c.fillRect(-10,G+2,W+20,H-G);
+  for(let x=o-90;x<W+90;x+=180){R4(c,x+36,G-2,18,H-G+4,dl(c,x+36,0,x+54,0,'#5a6280','#2a2f48'))}}
 /* devant les voleurs : sapins de la forêt, train d'en face, pluie et éclairs de l'orage. Jamais devant ta boutique */
-function devantT(c){const s=gareS();if(!['foret','croise','orage'].includes(s)&&Tn.cx==null)return;const g=bw+26;c.save();c.beginPath();c.rect(g,0,W-g+20,H);c.clip();
-  if(s==='foret'){const o=((-Tn.x*1.7)%520+520)%520;for(let x=o-520;x<W+520;x+=520)for(const[d,k]of[[0,1.9],[190,1.5]]){c.save();c.translate(x+d,G+30);c.scale(k*1.15,k);sapinD(c,0,0,1.6,'#1f4a40',1);c.restore()}}
-  if(Tn.cx!=null){const x=Tn.cx,y=G-160,f='#2a3a6a';for(let i=0;i<4;i++){const X=x+i*250;RR(c,X,y,240,140,14,dl(c,0,y,0,y+140,'#4a62a0',f,'#18224a'));R4(c,X,y+118,240,6,'#ffd24a');for(let j=0;j<4;j++){RR(c,X+16+j*56,y+24,40,44,6,'#ffe9a8');R4(c,X+16+j*56,y+24,40,10,'#fff6d0')}for(const r of[40,200])boule(c,'#20263a',X+r,y+144,14)}
-    RR(c,x-34,y+8,44,132,[20,4,4,20],dl(c,0,y,0,y+140,'#e0404e','#86101f'));boule(c,'#fff6d0',x-18,y+90,9)}
+function devantT(c){const s=gareS();if(!['foret','croise','orage'].includes(s)&&Tn.cx==null)return;const g=bw+26;
+  /* deux passes : devant les voleurs en plein, devant la boutique en transparence pour qu'on la voie toujours */
+  for(const devant of[0,1]){c.save();c.beginPath();devant?c.rect(-20,0,g+20,H):c.rect(g,0,W-g+20,H);c.clip();if(devant)c.globalAlpha=.42;
+    if(s==='foret'){const o=((Tn.x*1.7)%520+520)%520;for(let x=o-520;x<W+520;x+=520)for(const[d,k]of[[0,1.9],[190,1.5]]){c.save();c.translate(x+d,G+30);c.scale(k*1.15,k);sapinD(c,0,0,1.6,'#1f4a40',1);c.restore()}}
+    if(Tn.cx!=null){const x=Tn.cx,y=G-160,f='#2a3a6a';for(let i=0;i<4;i++){const X=x-i*250-240;RR(c,X,y,240,140,14,dl(c,0,y,0,y+140,'#4a62a0',f,'#18224a'));R4(c,X,y+118,240,6,'#ffd24a');for(let j=0;j<4;j++){RR(c,X+16+j*56,y+24,40,44,6,'#ffe9a8');R4(c,X+16+j*56,y+24,40,10,'#fff6d0')}for(const r of[40,200])boule(c,'#20263a',X+r,y+144,14)}
+      RR(c,x-10,y+8,44,132,[4,20,20,4],dl(c,0,y,0,y+140,'#e0404e','#86101f'));boule(c,'#fff6d0',x+18,y+90,9)}
+    c.restore()}
   if(s==='orage'){if(!calm){c.strokeStyle='#b9c8f0aa';c.lineWidth=1.6;c.beginPath();for(let i=0;i<70;i++){const X=((i*97.3+tps*-260)%(W+80)+W+80)%(W+80),Y=((i*53.1+tps*900)%(G+40))-20;c.moveTo(X,Y);c.lineTo(X-9,Y+24)}c.stroke()}
-    if(Tn.ecl>.15){let x=Tn.bx,y=0,d=`M${x},0`;while(y<G-120){y+=rnd(26,46);x+=rnd(-28,28);d+=` L${x},${y}`}sp(c,'#ffffffcc',7,d);sp(c,'#fff6a0',3,d)}}
-  c.restore()}
+    if(Tn.ecl>.15){let x=Tn.bx,y=0,d=`M${x},0`;while(y<G-120){y+=rnd(26,46);x+=rnd(-28,28);d+=` L${x},${y}`}sp(c,'#ffffffcc',7,d);sp(c,'#fff6a0',3,d)}}}
 /* ========== TRAIN DE NUIT : la carte de la ligne ========== */
 /* Une gare = un arrêt sur la ligne, de bas en haut. Deux gares mystère attendent toujours tout en haut.
    Dans GARES, ca : [sol, clair, foncé, [décors de PROP]] donne sa couleur au coin de la gare sur la carte. Sans ca, les couleurs viennent de CIEL */
