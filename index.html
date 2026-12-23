@@ -593,7 +593,8 @@ BOU.push(...[['chap','comte','Cape et crocs du Comte',37],['chap','yeti','Cornes
 for(const i of BOU){IT[i.id]=i;if(i.q||i.tr)i.x=6}
 /* ---------- Skins ajoutés par les mises à jour : [catégorie, clé, nom, monde de 1 à 5, rareté de 1 à 5]. Ajouter à la fin, ne jamais retirer ---------- */
 const NOUV=[
-  ['plum','epice','Canard pain d’épices',4,3],['acc','guirlande','Guirlande lumineuse',4,2]
+  ['plum','epice','Canard pain d’épices',4,3],['acc','guirlande','Guirlande lumineuse',4,2],
+  ['chap','aurore','Diadème des aurores',4,4],['fus','cristal','Fusil de cristal',4,3]
 ];
 for(const[c,k,n,t,x]of NOUV){const i={id:c+'-'+k,c,k,n,t,x,p:Math.round(POEUF[t]*[0,1.5,2.2,3.5,6,11][x]/50)*50};BOU.push(i);IT[i.id]=i}
 const THEME=t=>BOU.filter(i=>i.t===t);
@@ -1696,6 +1697,11 @@ Object.assign(CHA,{
   casque(c){fp(c,dl(c,0,-78,0,-50,'#ff7a6a','#c9202c','#8a1020'),'M0,-50 C-2,-82 40,-82 38,-54 L34,-52 C24,-58 10,-58 4,-48Z');sp(c,'#fff',3.6,'M6,-70 C14,-78 26,-78 32,-70');RR(c,-2,-56,8,12,3,'#2a2038')},yeti(c){for(const s of[-1,1])fp(c,dl(c,0,-92,0,-58,'#fff0c8','#b08a4a'),`M${18+s*6},-58 C${18+s*24},-58 ${18+s*30},-76 ${18+s*20},-94 C${18+s*18},-80 ${18+s*12},-72 ${18+s*2},-68Z`);let d='';for(let i=0;i<=14;i++)d+=(i?'L':'M')+(1+i*2.5)+','+(i%2?-66:-57);fp(c,'#ffffff',d+' L36,-54 L1,-54Z')},
   antenne(c){for(const s of[-1,1]){sp(c,'#3fae3a',3,`M${18+s*6},-58 C${18+s*8},-72 ${18+s*14},-78 ${18+s*18},-80`);boule(c,'#ff7ac0',18+s*19,-82,5.4)}},soucoupe(c){c.save();c.translate(18,-74);c.scale(.62,.62);c.rotate(-.1);soucoupeD(c,0);c.restore()},
   bulle(c){const x=20,y=-48,r=27;el(c,dr(c,x,y,r,'#ffffff44','#bfe6ff22','#8fc8ff44'),x,y,r,r);c.strokeStyle='#e9f7ff';c.lineWidth=3;c.beginPath();c.arc(x,y,r,0,T);c.stroke();c.save();c.translate(x-11,y-13);c.rotate(-.7);el(c,'#ffffffdd',0,0,9,3.6);c.restore();RR(c,3,-26,32,7,3.4,dl(c,0,-26,0,-19,'#f2f7fc','#8a9ab8'))},
+  /* Diadème des aurores (gare des Aurores, 23 décembre 2026) : voiles d'aurore derrière, couronne de glace devant */
+  aurore(c){for(const[x,h,a,b]of[[4,-92,'#5affb0','#2fa3a0'],[32,-90,'#b48aff','#5a6ae0'],[18,-102,'#8affd0','#3fae9a']]){c.globalAlpha=.66;fp(c,dl(c,x,h,x,-56,'#ffffff00',a,b),`M${x-9},-58 C${x-12},${h+22} ${x-2},${h+12} ${x-4},${h} C${x+6},${h+10} ${x+12},${h+24} ${x+9},-58Z`);c.globalAlpha=1}
+    for(const[x,y,h]of[[4,-60,-76],[32,-60,-76],[18,-60,-88]])fp(c,dl(c,x,h,x,y,'#ffffff','#bfe8ff','#6aa8e0'),`M${x-6},${y} L${x},${h} L${x+6},${y}Z`);
+    RR(c,-2,-65,40,8,4,dl(c,0,-65,0,-57,'#ffffff','#c8d8ec','#7a8eb8'));for(const[x,f]of[[6,'#5affb0'],[18,'#ff7ad0'],[30,'#8a9aff']])boule(c,f,x,-61,3);
+    for(const[x,y]of[[18,-94],[0,-80],[38,-82]]){fp(c,'#ffffff',`M${x},${y-4} L${x+1.2},${y-1.2} L${x+4},${y} L${x+1.2},${y+1.2} L${x},${y+4} L${x-1.2},${y+1.2} L${x-4},${y} L${x-1.2},${y-1.2}Z`)}},
   laurier(c){for(const s of[-1,1])for(let i=0;i<6;i++){const a=.2+i*.32,x=18+s*Math.cos(a)*19,y=-56-Math.sin(a)*17;c.save();c.translate(x,y);c.rotate(s*(-a+1.9));fp(c,i%2?'#ffd24a':'#e0a520','M0,-7 C5,-3 5,3 0,7 C-5,3 -5,-3 0,-7Z');c.restore()}}
 });
 Object.assign(PLU,{
@@ -1719,6 +1725,11 @@ Object.assign(FUS,{
   glacon(c){RR(c,-18,-5,26,14,5,'#4a5c78');fp(c,dl(c,0,-10,0,10,'#ffffff','#a9dcf7','#5a9ad0'),'M4,-10 L30,-9 L38,-6 L66,-5 L98,0 L64,4 L40,6 L26,9 L4,9Z');sp(c,'#fff',2,'M10,-5 L56,-2')},
   blaster(c){fp(c,dl(c,0,-10,0,10,'#f2f7fc','#8a9ab8'),'M-18,-6 L34,-10 C40,-10 44,-4 44,0 C44,6 40,8 34,8 L4,8 L-4,16 L-14,14 L-12,6 L-18,6Z');for(const[x,r]of[[50,9],[60,7],[69,5]]){c.strokeStyle='#ff5ab0';c.lineWidth=3.4;c.beginPath();c.ellipse(x,-1,3,r,0,0,T);c.stroke()}boule(c,'#5ae6ff',80,-1,6);el(c,'#ffd24a',16,-1,5,5)},
   sabre(c){RR(c,-18,-5,34,12,4,dl(c,0,-5,0,7,'#f2f7fc','#6a7a98'));for(const x of[-10,-3,4])R4(c,x,-5,3,12,'#2a2038');c.globalAlpha=.45;RR(c,14,-8,84,16,8,'#5aff9a');c.globalAlpha=1;RR(c,16,-4,80,8,4,'#eafff2')},
+  /* Fusil de cristal (gare des Aurores, 23 décembre 2026) */
+  cristal(c){RR(c,-18,-5,30,14,5,dl(c,0,-5,0,9,'#5a6a9a','#2a3460'));fp(c,dl(c,0,-11,0,10,'#ffffff','#bfeaff','#6ab0e6'),'M8,-11 L34,-10 L40,-6 L74,-5 L100,-1 L74,3 L40,5 L34,9 L8,9Z');
+    c.globalAlpha=.8;RR(c,12,-4,58,6,3,dl(c,12,0,70,0,'#5affb0','#3ad0d0','#b48aff'));c.globalAlpha=1;sp(c,'#ffffff',2,'M12,-7 L60,-5');
+    for(const[x,y,h]of[[24,-10,-20],[46,-5,-13],[60,-5,-11]])fp(c,dl(c,x,h,x,y,'#ffffff','#9ad8ff'),`M${x-4},${y} L${x},${h} L${x+4},${y}Z`);
+    fp(c,'#ffffff','M100,-6 L101.4,-2.4 L105,-1 L101.4,.4 L100,4 L98.6,.4 L95,-1 L98.6,-2.4Z')},
   trophee(c){FUS.dore(c);for(const x of[30,44,58])el(c,'#5ae6ff',x,-1,3,3);fp(c,'#fff6d0','M84,-14 L87,-6 L95,-6 L89,-1 L91,7 L84,2 L77,7 L79,-1 L73,-6 L81,-6Z')}
 });
 Object.assign(ACC,{
@@ -2486,6 +2497,7 @@ addEventListener('keyup',e=>{keys[e.key]=0});addEventListener('blur',()=>{keys={
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 /* ---------- Nouveautés : la plus récente en premier. v augmente de 1 à chaque mise à jour. s : skins à montrer, e : voleurs à montrer ---------- */
 const NOTES=[
+ {v:8,d:'23 décembre 2026',t:'Nouvelle gare : la gare des Aurores',l:['Le Train de nuit s’arrête à la gare des Aurores. Va dans Modes, puis Voir la ligne (il faut avoir fini la gare de Noël).','En route : une forêt de sapins, un grand pont dans le vent et un orage en pleine nuit. Elle est plus dure que la gare de Noël !','Nouveau voleur : le pigeon en doudoune. Ton premier tir dégonfle sa doudoune… et il file !','Deux boss tout neufs : le Renard des neiges et l’Ours des aurores.','Deux skins dans l’œuf du monde Neige : le Diadème des aurores et le Fusil de cristal.'],s:['chap-aurore','fus-cristal'],e:['doudoune','renard','ours']},
  {v:7,d:'19 décembre 2026',t:'Le Train de nuit',l:['Pour le départ du train, une seule gare : la gare de Noël.','La gare des Aurores arrivera mercredi 23 décembre, avec deux boss tout neufs.'],e:['dinde']},
  {v:5,d:'19 décembre 2026',t:'Le Train de nuit est parti !',l:['Ta boulangerie roule dans la nuit. Va dans Modes, puis Voir la ligne.','Gare de Noël : pigeons en draisine, faux cadeaux et la Grosse Dinde. Finis-la pour gagner la Casquette du chef de gare.','Deux skins de Noël dans l’œuf du monde Neige : le Canard pain d’épices et la Guirlande lumineuse.'],s:['plum-epice','acc-guirlande','chap-chef'],e:['draisine','cadeau','dinde']},
  {v:4,d:'18 décembre 2026',t:'Un nouveau boss dans l’espace',l:['La Méduse des étoiles remplace le Méga-Goéland à la fin du monde 5. Elle lance des étoiles filantes et se cache derrière ses gardes.','Bats-la pour gagner le Chapeau méduse.','Le monde 5 n’est plus la fin : en haut de sa carte, le monde 6 attend, caché dans la brume. Il arrive bientôt…'],s:['chap-meduse'],e:['meduse']},
@@ -2721,12 +2733,12 @@ const GARES=[
   {nom:'La gare de Noël',ou:'Gare de Noël',v:10,vp:5,pb:'goeland',b:'dinde',c:'tnoel',f:2.2,fp:1.1,q:1,hp:1,hb:.54,bon:'#d0283a',ca:['#6b7fcf','#97aaea','#5263b0',['sapin2','cadon','sapg','maisn']],kit:{mag:2,rel:1,duck:2},
     sc:['rail','rail','tunnel','rail','rail','quai','quai','quai','quai','term'],r:['cadeau','virage','tunnel'],
     e:['draisine','draisine','volant','cadeau','pigeon'],eq:['pigeon','cadeau','carton','rat','volant','oie']},
-  {sortie:Date.UTC(2026,11,23,2),nom:'La gare des Aurores',ou:'Gare des Aurores',dess:'aurore',v:10,vp:5,pb:'renard',b:'ours',c:'taurore',f:1.9,fp:.95,q:1,hp:.6,hb:.3,bon:'#2fa3a0',ca:['#4f7fa8','#7fb0d0','#3a6288',['chalet','sapin2','luges','lampn']],kit:{mag:2,rel:1,duck:2},
-    sc:['rail','rail','rail','tunnel','rail','quai','quai','quai','quai','term'],r:['doudoune','bliz','virage','tunnel'],
+  {nom:'La gare des Aurores',ou:'Gare des Aurores',dess:'aurore',v:10,vp:5,pb:'renard',b:'ours',c:'taurore',f:2.22,fp:1,q:1,hp:.6,hb:.3,bon:'#2fa3a0',ca:['#4f7fa8','#7fb0d0','#3a6288',['chalet','sapin2','luges','lampn']],kit:{mag:2,rel:1,duck:2},
+    sc:['rail','foret','tunnel','rail','quai','quai','pont','rail','orage','term'],r:['doudoune','bliz','virage','tunnel'],
     e:['doudoune','draisine','volant','doudoune','pigeon','chouette'],eq:['doudoune','pingouin','pigeon','chouette','cadeau','volant']}
 ];
 /* une gare finie mais pas encore sortie a sortie:(date). Avant cette date, elle n'existe pas dans le jeu ; elle s'ouvre toute seule ensuite, même sans réseau.
-   On ne cache que les dernières gares de la liste, pour garder les numéros. La gare des Aurores : mercredi 23 décembre 2026, 3 h de Paris (demande de Grégoire) */
+   On ne cache que les dernières gares de la liste, pour garder les numéros. (La gare des Aurores est sortie le mercredi 23 décembre 2026.) */
 while(GARES.length&&GARES.at(-1).sortie>Date.now())GARES.pop();
 /* sortie du train : samedi 19 décembre 2026 à minuit, heure de Paris. Avant, la page Modes montre seulement la date. Il s'ouvre tout seul, même sans mise à jour */
 const DEPART=Date.UTC(2026,11,18,23),trainPret=()=>Date.now()>=DEPART;
