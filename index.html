@@ -594,7 +594,8 @@ for(const i of BOU){IT[i.id]=i;if(i.q||i.tr)i.x=6}
 /* ---------- Skins ajoutés par les mises à jour : [catégorie, clé, nom, monde de 1 à 5, rareté de 1 à 5]. Ajouter à la fin, ne jamais retirer ---------- */
 const NOUV=[
   ['plum','epice','Canard pain d’épices',4,3],['acc','guirlande','Guirlande lumineuse',4,2],
-  ['chap','aurore','Diadème des aurores',4,4],['fus','cristal','Fusil de cristal',4,3]
+  ['chap','aurore','Diadème des aurores',4,4],['fus','cristal','Fusil de cristal',4,3],
+  ['chap','fete','Chapeau de fête',1,2],['plum','paillettes','Canard à paillettes',1,4]
 ];
 for(const[c,k,n,t,x]of NOUV){const i={id:c+'-'+k,c,k,n,t,x,p:Math.round(POEUF[t]*[0,1.5,2.2,3.5,6,11][x]/50)*50};BOU.push(i);IT[i.id]=i}
 const THEME=t=>BOU.filter(i=>i.t===t);
@@ -1688,6 +1689,10 @@ function cabineC(c){sp(c,'#3a4a66',5,'M0,-54 L0,-26');RR(c,-30,-28,60,62,14,dl(c
 /* ---------- Skins des mondes 3, 4 et 5 : dessins ---------- */
 CHA.meduse=c=>{const B='M-6,-60 C-9,-84 4,-98 20,-98 C37,-98 50,-84 46,-60 C40,-64 34,-57 27,-61 C21,-57 15,-64 9,-60 C3,-64 -1,-57 -6,-60Z';for(const[x,a]of[[-6,0],[2,1],[10,2]]){const d=`M${x},-62 Q${x-7+a},-54 ${x-3},-47 Q${x+1},-41 ${x-6},-35`;sp(c,TR,6.4,d);sp(c,['#ff8fd0','#8fe6ff','#c9a0ff','#ff8fd0'][a],3.6,d)}fp(c,TR,'M-10,-58 C-13,-88 2,-102 20,-102 C39,-102 54,-88 50,-58Z');fp(c,dr(c,12,-86,50,'#ffe6f6','#f48ad0','#b04ab8'),B);el(c,'#ffffff55',8,-86,12,7);sp(c,'#ffffff99',2.6,'M-2,-68 C6,-72 12,-66 20,-70 C28,-74 34,-66 42,-70');etoD(c,20,-104,8);for(const[x,y]of[[0,-80],[38,-84],[30,-70]])etoD(c,x,y,2.6,'#fff3a0')};
 Object.assign(CHA,{
+  /* Chapeau de fête (gare du Nouvel An, 26 décembre 2026) : cône rayé, pompon et serpentins */
+  fete(c){c.save();c.translate(18,-60);c.rotate(.14);c.scale(.88,.88);const P='M-17,2 L2,-46 L19,2 C8,6 -6,6 -17,2Z';fp(c,dl(c,-17,0,19,0,'#ff7ab8','#e0307e','#a81a5a'),P);c.save();c.clip(new Path2D(P));for(const y of[-34,-20,-6])sp(c,'#ffd24a',6,`M-22,${y+7} L22,${y-7}`);for(let i=0;i<8;i++)el(c,'#ffffff',-10+(i*13)%24,-6-(i*7)%34,1.2,1.2);c.restore();sp(c,'#ffffff88',2,'M-8,-6 L-1,-32');
+    RR(c,-19,-1,39,7,3.5,dl(c,0,-1,0,6,'#fff0a0','#d9a52a'));for(let i=0;i<7;i++){const t=i*T/7;el(c,i%2?'#5ae0ff':'#9affc8',2+Math.cos(t)*6,-48+Math.sin(t)*6,3.4,3.4)}boule(c,'#ffffff',2,-48,4.6);
+    c.lineCap='round';for(const[x,f,k]of[[-14,'#5ae0ff',1],[16,'#ffd24a',-1]])sp(c,f,2.4,`M${x},4 q${-k*6},6 ${-k*2},12 q${k*6},5 ${k*1},11`);c.restore()},
   sorcier(c){fp(c,dl(c,0,-104,30,-60,'#9a5cd0','#4a1f78'),'M2,-60 C8,-76 8,-92 -4,-104 C14,-104 28,-88 34,-60Z');fp(c,'#3a1660','M-12,-57 C-2,-66 38,-66 48,-57 C36,-51 0,-51 -12,-57Z');fp(c,'#ffc22e','M2,-66 L34,-66 L34,-60 L2,-60Z');RR(c,12,-68,10,10,2,'#fff0a0')},
   cornes(c){for(const s of[-1,1])fp(c,dl(c,0,-82,0,-56,'#ff6a5a','#a8162a'),`M${18+s*6},-58 C${18+s*20},-60 ${18+s*24},-72 ${18+s*16},-84 C${18+s*12},-74 ${18+s*8},-70 ${18+s*2},-66Z`)},
   courge(c){c.save();c.translate(18,-70);c.scale(.82,.7);citC(c);c.restore()},
@@ -1705,6 +1710,10 @@ Object.assign(CHA,{
   laurier(c){for(const s of[-1,1])for(let i=0;i<6;i++){const a=.2+i*.32,x=18+s*Math.cos(a)*19,y=-56-Math.sin(a)*17;c.save();c.translate(x,y);c.rotate(s*(-a+1.9));fp(c,i%2?'#ffd24a':'#e0a520','M0,-7 C5,-3 5,3 0,7 C-5,3 -5,-3 0,-7Z');c.restore()}}
 });
 Object.assign(PLU,{
+  /* Canard à paillettes (gare du Nouvel An, 26 décembre 2026) : bleu nuit couvert de sequins dorés et argentés */
+  paillettes:{a:'#2c2a74',b:'#4a46a8',w:'#1f1c56',q:'#16143e',q2:'#ffd24a',p:'#2c2a74',co:'#ffd24a',t:'#3a378e',t2:'#5c58c0',m:'#ffffff',be:'#ffb43a',be2:'#d9821a',
+    mo(c){const q=alea(9);for(let i=0;i<42;i++){const x=-50+q()*66,y=-32+q()*32,f=q()>.4?'#ffd24a':'#e8ecff';el(c,fon(f,.25),x,y,2.6,2.6);el(c,f,x-.3,y-.3,2,2);el(c,'#ffffff',x-.9,y-.9,.7,.7)}for(const[x,y]of[[-24,-20],[2,-12]]){c.save();c.translate(x,y);fp(c,'#ffffff','M0,-5 L1.2,-1.2 L5,0 L1.2,1.2 L0,5 L-1.2,1.2 L-5,0 L-1.2,-1.2Z');c.restore()}},
+    mt(c){const q=alea(4);for(let i=0;i<12;i++){const x=8+q()*24,y=-60+q()*20,f=q()>.4?'#ffd24a':'#e8ecff';el(c,fon(f,.25),x,y,2.2,2.2);el(c,f,x-.3,y-.3,1.6,1.6)}el(c,'#ff8ad099',26,-41,5,3.4)}},
   epice:{a:'#c07a3c',b:'#dc9a58',w:'#a8602a',q:'#7a3f18',q2:'#e6b078',p:'#c47c3e',co:'#ffffff',t:'#c47c3e',t2:'#e8aa6a',m:'#ffffff',be:'#fff3e6',be2:'#e8d2c0',mo(c){sp(c,'#ffffff',2.6,'M-34,-22 Q-30,-27 -26,-22 Q-22,-17 -18,-22 Q-14,-27 -10,-22 Q-6,-17 -2,-22 Q2,-27 6,-22');sp(c,'#ffffff',2.6,'M-30,-7 Q-26,-12 -22,-7 Q-18,-2 -14,-7 Q-10,-12 -6,-7 Q-2,-2 2,-7');for(const[x,y,f]of[[-20,-15,'#e0303e'],[-6,-14,'#3fae5a'],[8,-16,'#e0303e']])boule(c,f,x,y,3.4)},mt(c){el(c,'#ff8a9a99',26,-41,5,3.4);sp(c,'#ffffff',2,'M10,-58 Q16,-62 22,-58 Q28,-54 32,-58');sp(c,'#ffffff',1.8,'M20,-38 Q26,-34 31,-39')}},
   momie:{a:'#e6dcc4',b:'#fbf6e9',w:'#c9bc9c',q:'#b5a684',q2:'#fff',p:'#d6c9aa',co:'#f2e9d4',t:'#e6dcc4',t2:'#fff',m:'#a89870',be:'#f2a83a',be2:'#c97a1a',mo(c){for(let i=0;i<5;i++)li(c,'#b5a684',2,-36+i*13,-26+i,-28+i*13,-4)},mt(c){for(const y of[-58,-50,-40])li(c,'#b5a684',2,5,y,32,y+4)}},
   os:{a:'#2b2440',b:'#3d3358',w:'#1d1830',q:'#15101f',q2:'#f6efdf',p:'#241d38',co:'#f6efdf',t:'#f6efdf',t2:'#ffffff',m:'#f6efdf',be:'#e6dbc4',be2:'#b5a684',mo(c){for(let i=0;i<4;i++)li(c,'#f6efdf',3,-20+i*10,-24,-16+i*10,-6);li(c,'#f6efdf',3,-28,-20,20,-22)},mt(c){el(c,'#2a1038',24,-48,8,8)}},
@@ -1787,7 +1796,7 @@ function boss5(e){const t=e.t;
   else if(t==='mega'){for(let i=0;i<2;i++)spawn('soucoupe').x+=i*80;e.bou=1;e.to=2;if(!calm)shake=12;txt('Plus de pitié !',e.x,e.y-140,'#ffb0a0',26,1.7);sfx('alarme')}
   else return 0;return 1}
 /* déplacements ; vrai si tout est géré ici */
-function bouge5(e,o,dt,vs,f,but){const t=e.t;e.pz??=rnd(0,6);
+function bouge5(e,o,dt,vs,f,but){const t=e.t;e.pz??=rnd(0,6);if(t==='fetard'&&fetardB(e,o,dt,vs,f))return 1;
   if(e.chute){e.y+=330*dt;if(e.y>=e.y0){e.y=e.y0;e.chute=0}return 1}
   if(e.monte){e.y-=240*dt;if(e.y<=e.y0){e.y=e.y0;e.monte=0}return 1}
   if(t==='squelette'&&e.tas>0){e.tas-=dt*(e.gel>0?.4:1);if(e.tas<=0){e.tas=0;e.os=1;e.hp=e.mx=1;txt('Cric-crac !',e.x,e.y-36,'#f6efdf',14);sfx('os')}return 1}
@@ -2497,6 +2506,7 @@ addEventListener('keyup',e=>{keys[e.key]=0});addEventListener('blur',()=>{keys={
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 /* ---------- Nouveautés : la plus récente en premier. v augmente de 1 à chaque mise à jour. s : skins à montrer, e : voleurs à montrer ---------- */
 const NOTES=[
+ {v:9,d:'26 décembre 2026',t:'Nouvelle gare : la gare du Nouvel An',l:['Le Train de nuit arrive à la gare du Nouvel An. Va dans Modes, puis Voir la ligne (il faut avoir fini la gare des Aurores).','En route : un village et ses toits, un train qui passe en face et une grande descente. Feux d’artifice et confettis toute la nuit ! Elle est plus dure que la gare des Aurores.','Nouveau voleur : le pigeon fêtard. Quand il souffle dans sa langue de belle-mère, il fonce !','Deux boss tout neufs : la Pie à paillettes et le Paon des feux d’artifice.','Deux skins dans l’œuf du monde Paris : le Chapeau de fête et le Canard à paillettes. Et regarde en haut de la carte du monde 5…'],s:['chap-fete','plum-paillettes'],e:['fetard','pie','paon']},
  {v:8,d:'23 décembre 2026',t:'Nouvelle gare : la gare des Aurores',l:['Le Train de nuit s’arrête à la gare des Aurores. Va dans Modes, puis Voir la ligne (il faut avoir fini la gare de Noël).','En route : une forêt de sapins, un grand pont dans le vent et un orage en pleine nuit. Elle est plus dure que la gare de Noël !','Nouveau voleur : le pigeon en doudoune. Ton premier tir dégonfle sa doudoune… et il file !','Deux boss tout neufs : le Renard des neiges et l’Ours des aurores.','Deux skins dans l’œuf du monde Neige : le Diadème des aurores et le Fusil de cristal.'],s:['chap-aurore','fus-cristal'],e:['doudoune','renard','ours']},
  {v:7,d:'19 décembre 2026',t:'Le Train de nuit',l:['Pour le départ du train, une seule gare : la gare de Noël.','La gare des Aurores arrivera mercredi 23 décembre, avec deux boss tout neufs.'],e:['dinde']},
  {v:5,d:'19 décembre 2026',t:'Le Train de nuit est parti !',l:['Ta boulangerie roule dans la nuit. Va dans Modes, puis Voir la ligne.','Gare de Noël : pigeons en draisine, faux cadeaux et la Grosse Dinde. Finis-la pour gagner la Casquette du chef de gare.','Deux skins de Noël dans l’œuf du monde Neige : le Canard pain d’épices et la Guirlande lumineuse.'],s:['plum-epice','acc-guirlande','chap-chef'],e:['draisine','cadeau','dinde']},
@@ -2563,7 +2573,7 @@ const ATK={
   tir2:cbTir2(2),tir3:cbTir2(3),tir4:cbTir2(4),tir5:cbTir2(5),charge:cbCharge(2),charge2:cbCharge(2,1),
   rafale:{tel:1.2,n:2,d:3.6,dit:'Il lève du vent !',go(){Cb.vt=Math.random()<.5?-1:1;sfx('vent');cbTard(.8,()=>cbJette('journal',{T:2.6}));cbTard(2,()=>cbJette('journal',{T:2.6}))},tic(b){b.ph+=.25;b.ro=Math.sin(tps*16)*.05},fin(b){Cb.vt=0;b.ro=0}},
   cri:{tel:1.9,n:3,d:.9,dit:'Il vise tes poussins !',go(b){Cb.ko=7;Cb.on={x:b.x,y:b.y,r:0};sfx(b.t==='mega'||b.t==='meduse'?'laser':b.t==='comte'?'rire':'cri');if(!calm)shake=16;txt('Poussins assommés !',bw*.6+40,G-TH-70,'#ffb0a0',19,1.8);vibre(60)},tic(b,k){b.qy=1+Math.sin(k*Math.PI)*.12}},
-  tache:{tel:1.25,n:2,d:.6,dit:'Il vise ta lunette !',go(b){const f={kraken:'#2a1038',raton:'#fff3dc',mere:'#7fe04a',yeti:'#ffffff',meduse:'#ffb0e6',ours:'#3ae0b0'}[b.t]||'#fff';Cb.ta=Array.from({length:4},(_,i)=>({a:i*1.57+rnd(-.4,.4),d:rnd(.35,.72),r:rnd(.28,.44),f}));Cb.tta=7;sfx('neige');txt('Recharge pour essuyer !',W*.62,G-300,'#ffe066',19,2)}},
+  tache:{tel:1.25,n:2,d:.6,dit:'Il vise ta lunette !',go(b){const f={kraken:'#2a1038',raton:'#fff3dc',mere:'#7fe04a',yeti:'#ffffff',meduse:'#ffb0e6',ours:'#3ae0b0',paon:'#ffd24a'}[b.t]||'#fff';Cb.ta=Array.from({length:4},(_,i)=>({a:i*1.57+rnd(-.4,.4),d:rnd(.35,.72),r:rnd(.28,.44),f}));Cb.tta=7;sfx('neige');txt('Recharge pour essuyer !',W*.62,G-300,'#ffe066',19,2)}},
   aspire:{tel:.8,n:4,d:6,reste:1,dit:'Il aspire tout !',go(){this.v=.9;sfx('vent')},tic(b,k,dt){b.qx=1.05+Math.sin(tps*20)*.02;this.v-=dt;if(this.v<0&&S.pains>0){this.v=1.15;S.pains--;Cb.sac++;Cb.as.push({k:0,x:etal()+40,y:G-70});sfx('mini')}}},
   sieste:{tel:.7,n:3,d:6.5,reste:1,dit:'Il dort et il guérit !',go(){sfx('ferme')},tic(b,k,dt){b.qy=.94+Math.sin(tps*2.4)*.05;const m=b.mx*(Cb.n-Cb.ph)/Cb.n;b.hp=Math.min(m,b.hp+b.mx*.018*dt)},fin(b){b.qy=1}},
   ecrase:{tel:.9,n:0,d:1.5,dit:'Attention au plafond !',go(b){this.v=0;this.y=b.y},tic(b,k){b.y=this.y-Math.sin(Math.min(1,k/.62)*Math.PI)*150;if(k>.62&&!this.v){this.v=1;b.y=this.y;b.qy=.8;if(!calm)shake=18;sfx('boum');plumes(b.x,G,26,['#fff','#d6e8f8','#e8cf9c']);const n=2+Cb.ph;for(let i=0;i<n;i++)cbTard(.15+i*.42,()=>{const c=cbBut(),x=c.x+rnd(-20,56);Cb.pr.push({k:Cb.d.ch||'glacon',x,y:G-(PORT?560:430),g:60*cbF(),vx:0,vy:95*cbF(),a:0,va:0,r:25,n:1,ch:1})})}b.qy+=(1-b.qy)*.12},fin(b){b.y=this.y;b.qy=1}},
@@ -2623,8 +2633,9 @@ function cbTir(ix,iy,grat){const C=Cb;if(!C||C.mode==='mort'||C.mode==='entree')
   if(C.cl&&Math.hypot(ix-b.x,iy-b.y+10)<ESP[b.t].r+m){for(const z of C.cl)plumes(z.x,z.y,18,['#c9d0d8']);cbSonne();txt('Trouvé !',b.x,b.y-150,'#ffe066',20)}
   return 0}
 /* ---------- Dessin ---------- */
+const PRX={}; // projectiles dessinés ailleurs (gares du train)
 const PRC={marron:['#b9683a','#7a3a1c','#e8c090'],plume:['#fff','#a9b8cb'],rouleau:['#e3b27a','#a86a38'],encre:['#2a1038','#8a2f63'],neige:['#fff','#d6e8f8'],glacon:['#fff','#bfe2fa'],slime:['#7fe04a','#c6ff8a'],missile:['#ffc23a','#ff7a1e','#fff6c9'],feu:['#ffc23a','#ff7a1e'],chauve:['#3a1d63','#8a5cc0'],couronne:['#ffe066','#e0a020'],bulle:['#d6f1fa','#8fd8e8'],graine:['#fff0c4','#f2821e'],etoile:['#ffe066','#fff6c0','#ff9de0']};
-function prD(c,p){const k=p.k;if(k==='missile'){missD(c,p.x,p.y,Math.atan2(p.vy,p.vx)+Math.PI);return}c.save();c.translate(p.x,p.y);if(k==='neige'){neigeD(c,0,0,21)}else if(k==='coco')cocoD(c,0,0);else if(k==='chauve'){c.scale(1.15,1.15);pose(c,ani('chauve'),phi(tps*14+p.r,8))}else if(k==='glacon'){stalD(c,0,-34,1)}else if(k==='etoile'){etoileP(c)}else{c.rotate(p.a);beau(c,'pr'+k,[-34,-34,68,68],c=>{
+function prD(c,p){const k=p.k;if(k==='missile'){missD(c,p.x,p.y,Math.atan2(p.vy,p.vx)+Math.PI);return}c.save();c.translate(p.x,p.y);if(k==='neige'){neigeD(c,0,0,21)}else if(k==='coco')cocoD(c,0,0);else if(k==='chauve'){c.scale(1.15,1.15);pose(c,ani('chauve'),phi(tps*14+p.r,8))}else if(k==='glacon'){stalD(c,0,-34,1)}else if(k==='etoile'){etoileP(c)}else if(PRX[k]){c.rotate(p.a);beau(c,'pr'+k,[-34,-34,68,68],PRX[k])}else{c.rotate(p.a);beau(c,'pr'+k,[-34,-34,68,68],c=>{
   if(k==='plume'){fp(c,dl(c,-26,0,26,0,'#ffffff','#b9c8da'),'M-28,4 C-16,-15 12,-17 28,-3 C12,12 -12,13 -28,4Z');sp(c,'#7d8aa5',2.4,'M-30,5 L22,-2');sp(c,'#8fa0b8',1.8,'M-8,2 L-2,-8 M4,0 L10,-8')}
   else if(k==='rouleau'){RR(c,-18,-9,36,18,7,dl(c,0,-9,0,9,'#f0c890','#b0743c'));for(const x of[-28,18])RR(c,x,-4.5,10,9,4,'#8a4a26')}
   else if(k==='couronne'){fp(c,dl(c,0,-16,0,16,'#ffe88a','#e09a1a'),'M-20,12 L-24,-12 L-11,-2 L0,-18 L11,-2 L24,-12 L20,12Z');for(const[x,f]of[[-10,'#e0303e'],[0,'#2f9ae0'],[10,'#2fb860']])el(c,f,x,6,3,3)}
@@ -2658,7 +2669,7 @@ function cbDessus(c){const C=Cb;if(!C||C.mode!=='entree')return;const t=C.t,k=cl
   const e=1-(1-cl((t-.15)/.45,0,1))**3,u=W<700?1:1.15;tx(c,C.d.nom,W/2+(1-e)*W,h*.44,Math.min(40*u,W*1.45/C.d.nom.length*1.15),'#fff','#3a0a1c',9,'#3a0a1c');tx(c,C.d.ti,W/2-(1-e)*W,h*.71,17*u,'#ffe066','#3a0a1c',5);c.restore()}
 function cbHud(){const C=Cb,o=!!C&&C.mode!=='mort'&&C.mode!=='entree';if($('cbb').hidden===o){$('cbb').hidden=!o;$('hud').classList.toggle('cbo',o)}if(!o)return;const l=$('cbj').children,q=C.b.hp/C.b.mx*C.n;for(let i=0;i<C.n;i++)l[i].firstChild.style.width=cl(q-(C.n-1-i),0,1)*100+'%';$('cbb').className=C.b.bou?'bou':C.ph===C.n-1?'rage':''}
 /* points de vie de chaque boss, réglés avec des parties simulées */
-const CBV={goeland:1.7,raton:2.2,roi:2.6,pince:1.25,grand:1.05,kraken:3,citron:3.5,comte:2.7,morse:2.8,yeti:2.8,mere:2.8,mega:4.6,dinde:3,meduse:4.2,renard:2.8,ours:2.8};
+const CBV={goeland:1.7,raton:2.2,roi:2.6,pince:1.25,grand:1.05,kraken:3,citron:3.5,comte:2.7,morse:2.8,yeti:2.8,mere:2.8,mega:4.6,dinde:3,meduse:4.2,renard:2.8,ours:2.8,pie:2.8,paon:2.8};
 
 /* ========== MODES : tour du monde sans fin, chaos, boss rush ========== */
 const BW=[0,['goeland','raton','roi'],['pince','grand','kraken'],['citron','comte'],['morse','yeti'],['mere','meduse']],NIVB={goeland:4,raton:8,roi:12,pince:16,grand:20,kraken:27,citron:32,comte:37,morse:41,yeti:50,mere:55,meduse:66},
@@ -2712,17 +2723,23 @@ Object.assign(ESP,{
   dinde:{hp:60,v:40,r:50,hx:-37,hy:-57,hr:21,pts:1200,prend:4,sol:46,boss:1},
   renard:{hp:44,v:46,r:46,hx:-66,hy:-26,hr:20,pts:800,prend:4,sol:38,boss:1},
   ours:{hp:120,v:28,r:62,hx:-30,hy:-108,hr:28,pts:2000,prend:5,sol:64,boss:1},
-  doudoune:{hp:3,v:40,r:27,hx:-17,hy:-29,hr:11,pts:40,prend:1,sol:31}
+  doudoune:{hp:3,v:40,r:27,hx:-17,hy:-29,hr:11,pts:40,prend:1,sol:31},
+  fetard:{hp:2,v:50,r:21,hx:-15,hy:-21,hr:11,pts:40,prend:1,sol:22},
+  pie:{hp:44,v:50,r:44,hx:-34,hy:-40,hr:19,pts:800,prend:4,sol:40,boss:1},
+  paon:{hp:120,v:28,r:60,hx:-36,hy:-122,hr:20,pts:2000,prend:5,sol:60,boss:1}
 });
 Object.assign(RG,{
   virage:['Les virages','Le train penche et ta lunette glisse sur le côté. Retiens-la jusqu’au bout du virage.'],
   tunnel:['Le tunnel','Il fait tout noir. Seule ta lunette voit clair. Repère les yeux jaunes.'],
   cadeau:['Les faux cadeaux','Des pigeons se cachent dans un paquet. Le premier tir l’ouvre, le deuxième touche.'],
+  fetard:['Les fêtards','Ces pigeons font la fête. Quand ils soufflent dans leur langue de belle-mère, ils foncent d’un coup ! Tire pendant qu’ils reprennent leur souffle.'],
   doudoune:['Les doudounes','Ces pigeons ont froid et marchent tout doucement. Le premier tir dégonfle la doudoune : ensuite, ils filent très vite !']
 });
-BOSS.dinde='La Grosse Dinde est furieuse !';BOSS.renard='Le Renard des neiges bondit sur le toit !';BOSS.ours='L’Ours des aurores se réveille !';
+BOSS.dinde='La Grosse Dinde est furieuse !';BOSS.renard='Le Renard des neiges bondit sur le toit !';BOSS.ours='L’Ours des aurores se réveille !';BOSS.pie='La Pie à paillettes veut tout ce qui brille !';BOSS.paon='Le Paon des feux d’artifice fait la roue !';
 CBD.renard={nom:'Le Renard des neiges',ti:'Il file comme le vent',x:.63,k:'glacon',ph:[{a:['tir2','charge']},{dit:'Lequel est le vrai ?',a:['leurres','tir2']},{dit:'Plus vite que le blizzard !',a:['charge2','leurres','tir3']}],ch:'neige'};
 CBD.ours={nom:'L’Ours des aurores',ti:'Il dormait sous les étoiles',x:.69,k:'glacon',ph:[{a:['tir2','charge']},{dit:'Encore cinq minutes…',a:['sieste','tir2','ecrase']},{dit:'GRRRAOUR !',a:['cri','tache','tir3']},{dit:'L’aurore le rend fou !',g:['pingouin',3],a:['charge2','ecrase','tir4','tache']}],ch:'glacon',gros:1};
+CBD.pie={nom:'La Pie à paillettes',ti:'Tout ce qui brille est à elle',x:.63,k:'cotillon',ph:[{a:['tir2','charge']},{dit:'Laquelle est la vraie ?',a:['leurres','tir2']},{dit:'Tes pains brillent trop !',a:['charge2','leurres','tir3']}],ch:'cotillon'};
+CBD.paon={nom:'Le Paon des feux d’artifice',ti:'Il attend minuit pour briller',x:.69,k:'fusee',ph:[{a:['tir2','charge']},{dit:'Admirez ma roue !',a:['cri','tir2','tache']},{dit:'Dix, neuf, huit…',a:['appel','tir3','charge2'],ap:['fetard','fetard','volant']},{dit:'BONNE ANNÉE !',g:['fetard',3],a:['tir4','tache','charge2','cri']}],ch:'fusee',gros:1};
 CBD.dinde={nom:'La Grosse Dinde',ti:'Elle a lu le menu de Noël',x:.71,k:'marron',ph:[{a:['tir2','charge']},{dit:'À table, mes petits !',a:['appel','tir3','ecrase'],ap:['oison','oison','oison']},{dit:'Je ne suis PAS un rôti !',g:['oison',3],a:['cri','charge2','tir3']},{dit:'GLOU GLOU GLOU !',a:['tir4','ecrase','charge2']}],ch:'glacon'};
 /* Une gare = un niveau long. Toujours ajouter à la FIN : son numéro (401, 402…) garde les étoiles des joueurs.
    sc : le décor de chaque vague (rail : on roule, tunnel, quai : arrêt en gare, term : on repart, et le terminus arrive avec le boss)
@@ -2735,7 +2752,10 @@ const GARES=[
     e:['draisine','draisine','volant','cadeau','pigeon'],eq:['pigeon','cadeau','carton','rat','volant','oie']},
   {nom:'La gare des Aurores',ou:'Gare des Aurores',dess:'aurore',v:10,vp:5,pb:'renard',b:'ours',c:'taurore',f:2.22,fp:1,q:1,hp:.6,hb:.3,bon:'#2fa3a0',ca:['#4f7fa8','#7fb0d0','#3a6288',['chalet','sapin2','luges','lampn']],kit:{mag:2,rel:1,duck:2},
     sc:['rail','foret','tunnel','rail','quai','quai','pont','rail','orage','term'],r:['doudoune','bliz','virage','tunnel'],
-    e:['doudoune','draisine','volant','doudoune','pigeon','chouette'],eq:['doudoune','pingouin','pigeon','chouette','cadeau','volant']}
+    e:['doudoune','draisine','volant','doudoune','pigeon','chouette'],eq:['doudoune','pingouin','pigeon','chouette','cadeau','volant']},
+  {nom:'La gare du Nouvel An',ou:'Gare du Nouvel An',dess:'nouvelan',v:10,vp:5,pb:'pie',b:'paon',c:'tnouvel',f:2.3,fp:1,q:1,hp:.6,hb:.3,bon:'#e0307e',ca:['#6a4aa8','#9a7ad8','#4a3088',['fusees','ballons','lampn','fusees']],kit:{mag:2,rel:1,duck:2},
+    sc:['rail','village','tunnel','rail','quai','quai','croise','rail','descente','term'],r:['fetard','virage','tunnel'],
+    e:['fetard','draisine','volant','fetard','doudoune','chouette'],eq:['fetard','pigeon','cadeau','volant','oie','chouette']}
 ];
 /* une gare finie mais pas encore sortie a sortie:(date). Avant cette date, elle n'existe pas dans le jeu ; elle s'ouvre toute seule ensuite, même sans réseau.
    On ne cache que les dernières gares de la liste, pour garder les numéros. (La gare des Aurores est sortie le mercredi 23 décembre 2026.) */
@@ -2832,7 +2852,7 @@ function voieT(c,n,y,h,Z){const[ba,ne,tr,ra]=Z.r,q=alea(5);R4(c,0,y-8,n,h+8,dl(c
   const k=Math.round(n/30);for(let i=0;i<k;i++){const x=i*n/k+5;RR(c,x,y-1,17,12,2,dl(c,0,y-1,0,y+11,cla(tr,.15),fon(tr,.25)));R4(c,x+1,y-1,15,2.4,'#ffffffbb')}
   for(const[Y,e]of[[y-2,4],[y+7,5]]){R4(c,0,Y,n,e,dl(c,0,Y,0,Y+e,cla(ra,.5),ra,fon(ra,.4)))}}
 /* la gare elle-même, entre la boutique et le bord droit */
-function gareD(c,Z,l){if(l&&l.dess==='aurore')return chaletD(c,Z,l);const X=bw+26,w=W-X+70,y=G-10,q=alea(29);
+function gareD(c,Z,l){if(l&&l.dess==='aurore')return chaletD(c,Z,l);if(l&&l.dess==='nouvelan')return nouvelanD(c,Z,l);const X=bw+26,w=W-X+70,y=G-10,q=alea(29);
   RR(c,X-40,y+2,w+80,14,3,dl(c,0,y+2,0,y+16,'#d9c3b0','#8a6a5c'));R4(c,X-40,y,w+80,5,'#ffffff');
   const bx=X+w*.2,bl=w*.66,bh=138;RR(c,bx,y-bh,bl,bh,3,dl(c,bx,0,bx+bl,0,'#e0a06a','#b8683f','#8a452a'));for(let j=0;j<bh/11;j++)for(let i=0;i<bl/24;i++)if(q()>.6)RR(c,bx+i*24+(j%2)*12,y-bh+3+j*11,22,9.4,1.4,q()>.5?'#ffffff22':'#5c1f1422');
   for(const k of[0,1]){const x=bx+(k?bl-16:0);RR(c,x,y-bh,16,bh,2,dl(c,x,0,x+16,0,'#fff3dc','#cfae8a'))}
@@ -2855,7 +2875,7 @@ function wagonF(c,fk,et=1){const Q=FAC[fk],t=G-TH,b0=G-16;
   if(PORT)RR(c,-8,G+8,bw+4,8,3,dl(c,0,G+8,0,G+16,'#8d97b4','#2a3048'))}
 function roueT(c,x,y,r,a){c.save();c.translate(x,y);c.rotate(a);beau(c,'roueT'+r,[-r-3,-r-3,2*r+6,2*r+6],c=>{boule(c,'#4a5270',0,0,r);el(c,'#c9202c',0,0,r*.72,r*.72);for(let i=0;i<4;i++)sp(c,'#ffd24a',2.2,`M${Math.cos(i*Math.PI/4)*r*.66},${Math.sin(i*Math.PI/4)*r*.66} L${-Math.cos(i*Math.PI/4)*r*.66},${-Math.sin(i*Math.PI/4)*r*.66}`);el(c,'#ffe9a8',0,0,r*.24,r*.24)},{o:1.4});c.restore()}
 /* ---------- fond fixe et bandes, peints une fois ---------- */
-function fondTrain(c,Z){const sx=W*.8,sy=Math.max(84,(G-TH)*.5);ciel(c,Z,G,1,sx,sy);if(Z.aur)auroreT(c,W,G);for(const[a,b,s]of[[.2,.2,.9],[.6,.36,.8],[.95,.16,.7]])nuee(c,W*a,(G-120)*b,s*.85,Z.nu+(Z.aur?'55':'88'));R4(c,0,G-60,W,H-G+60,mix(Z.col[1],Z.r[1],.3));
+function fondTrain(c,Z){const sx=W*.8,sy=Math.max(84,(G-TH)*.5);ciel(c,Z,G,1,sx,sy);if(Z.aur)auroreT(c,W,G);if(Z.fx)feuxT(c,W,G-120);for(const[a,b,s]of[[.2,.2,.9],[.6,.36,.8],[.95,.16,.7]])nuee(c,W*a,(G-120)*b,s*.85,Z.nu+(Z.aur?'55':'88'));R4(c,0,G-60,W,H-G+60,mix(Z.col[1],Z.r[1],.3));
   if(nuB)return;const k=K,n=tL(),bande=(w,h,f)=>{const x=toile2(w*k,h*k),q=x.getContext('2d');q.scale(x.width/w,x.height/h);f(q);return{x,w:x.width/k,h:x.height/k}};for(const b of Tb?[Tb.m,Tb.v,Tb.r,Tb.g,Tb.w,Tb.vp,Tb.fo]:[])b.x.width=1;
   Tb={d:decor,m:bande(n,260,c=>monts(c,n,258,Z)),v:bande(n,200,c=>village(c,n,190,Z)),vp:bande(n,300,c=>{c.translate(0,-30);c.scale(1,1.25);village(c,n,262,Z)}),fo:bande(n,170,c=>{const q=alea(7);for(let x=10;x<n;x+=26+q()*22)sapinD(c,x,166-q()*24,1.3+q()*.9,mix('#2f6a5c',Z.r[1],.25),1)}),r:bande(n,H-G+22,c=>voieT(c,n,22,H-G,Z)),g:bande(W+110,290,c=>{c.translate(40,-G+280);gareD(c,Z,gar()?L():GARES[0])}),w:bande(bw+170,TH+80,c=>{c.translate(22,-G+TH+46);wagonF(c,prof.ski.fac);c.save();c.translate(0,-27);etalD(c);c.restore()})}}
 /* ---------- à chaque image ---------- */
@@ -2865,7 +2885,7 @@ function vieTrain(c){if(!Tb||Tb.d!==decor)return;const Z=CIEL[decor],n=tL(),t=tp
   if(!ferme){c.save();if(Tn.inc){c.translate(W/2,G);c.rotate(Tn.inc);c.scale(1.08,1.08);c.translate(-W/2,-G)}b(Tb.m,G-300,Tn.x*.1);
     if(sc==='pont')ravinT(c,Z);else if(sc==='village')b(Tb.vp,G-290,Tn.x*.7);else if(sc==='foret'){b(Tb.v,G-194,Tn.x*.42);b(Tb.fo,G-178,Tn.x*.65)}else b(Tb.v,G-194,Tn.x*.42);c.restore()}
   if(sc==='orage'){c.fillStyle=Tn.ecl>.3?'#f4f6ff55':'#0a0c2280';c.fillRect(0,0,W,G)}
-  if(!calm&&!ferme)for(let i=0;i<34;i++)el(c,'#ffffffcc',((i*137.5+Tn.x*(.8+i%4*.12)+Math.sin(t+i)*14)%(W+20)+W+20)%(W+20)-10,(i*71.3+t*(34+i%5*10))%(G-6),1.2+i%3*.7,1.2+i%3*.7);
+  if(Z.fx){if(!ferme){feuxVie(c);confT(c)}}else if(!calm&&!ferme)for(let i=0;i<34;i++)el(c,'#ffffffcc',((i*137.5+Tn.x*(.8+i%4*.12)+Math.sin(t+i)*14)%(W+20)+W+20)%(W+20)-10,(i*71.3+t*(34+i%5*10))%(G-6),1.2+i%3*.7,1.2+i%3*.7);
   if(Tn.q!==null)c.drawImage(Tb.g.x,px1(Tn.q-40),px1(G-280),Tb.g.w,Tb.g.h);
   b(Tb.r,G-22,Tn.x);if(sc==='pont')pontT(c);
   if(Tn.dans)tunnelD(c,Z);
@@ -2987,6 +3007,100 @@ function devantT(c){const s=gareS();if(!['foret','croise','orage'].includes(s)&&
     c.restore()}
   if(s==='orage'){if(!calm){c.strokeStyle='#b9c8f0aa';c.lineWidth=1.6;c.beginPath();for(let i=0;i<70;i++){const X=((i*97.3+tps*-260)%(W+80)+W+80)%(W+80),Y=((i*53.1+tps*900)%(G+40))-20;c.moveTo(X,Y);c.lineTo(X-9,Y+24)}c.stroke()}
     if(Tn.ecl>.15){let x=Tn.bx,y=0,d=`M${x},0`;while(y<G-120){y+=rnd(26,46);x+=rnd(-28,28);d+=` L${x},${y}`}sp(c,'#ffffffcc',7,d);sp(c,'#fff6a0',3,d)}}}
+
+/* ========== Gare du Nouvel An (gare 3, 26 décembre 2026) : nuit de fête, feux d'artifice, confettis, pigeon fêtard ========== */
+Object.assign(CIEL,{
+  tnouvel:{tr:1,noir:1,fx:1,s:['#08061c','#24164e','#5a2470'],so:'#fff6e0',nu:'#34245e',col:['#43397c','#2e285e'],sa:'#1f4650',vil:'#ffd27a',r:['#463c5e','#ebe6f6','#6b3a2a','#cbc4de']}
+});
+const FXC=['#ff5aa8','#ffd24a','#5ae0ff','#9a7aff','#7affa0','#ff8a4a'];
+/* une gerbe de feu d'artifice : des rayons pointillés autour d'un centre */
+function gerbeT(c,x,y,r,f,a=1,k=1){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=a;halo(c,x,y,r*1.3,f,'55');const n=16;for(let i=0;i<n;i++){const t=i*T/n+.2,co=Math.cos(t),si=Math.sin(t);for(let j=1;j<=4;j++){const d=r*k*(j/4),s=(5-j)*.55+.6;el(c,j===4?'#ffffff':f,x+co*d,y+si*d+d*d*.0012*r,s,s)}}c.restore()}
+/* au fond : des gerbes figées et des fumées colorées, peintes une fois */
+function feuxT(c,w,h){const q=alea(83);for(let i=0;i<6;i++){const x=w*(.08+i*.17)+q()*40,y=h*(.12+q()*.3),r=34+q()*40;gerbeT(c,x,y,r,FXC[i%FXC.length],.5)}}
+/* à chaque image : trois feux d'artifice qui montent, éclatent et retombent */
+function feuxVie(c){if(calm)return;const t=tps;for(let s=0;s<3;s++){const P=2.9+s*.7,u=t/P+s*.37,n=Math.floor(u),k=u-n,h=(n*9301+s*4927)%233280/233280,x=W*(.12+h*.76),y=Math.max(50,(G-TH)*(.25+((n*7+s*3)%5)*.08)),f=FXC[(n+s*2)%FXC.length];
+  if(k<.28){const m=k/.28,Y=G-120-(G-120-y)*m;el(c,'#fff3c0',x,Y,2.4,2.4);for(let i=1;i<5;i++)el(c,f+'88',x+Math.sin(i+t*9)*1.2,Y+i*9,1.6,1.6)}
+  else{const m=(k-.28)/.72;gerbeT(c,x,y,24+70*Math.sqrt(m),f,Math.max(0,1-m*1.1),1)}}}
+/* les confettis qui volent à la place de la neige */
+function confT(c){if(calm)return;const t=tps;for(let i=0;i<30;i++){const x=((i*137.5+Tn.x*(.8+i%4*.12)+Math.sin(t+i)*16)%(W+20)+W+20)%(W+20)-10,y=(i*71.3+t*(30+i%5*9))%(G-6),a=t*(2+i%3)+i;c.save();c.translate(x,y);c.rotate(a);c.scale(1,Math.cos(a*1.3));R4(c,-3.4,-2,6.8,4,FXC[i%FXC.length]);c.restore()}}
+
+/* le pigeon fêtard : chapeau pointu et langue de belle-mère. De temps en temps, il souffle dedans et fonce */
+function fetardD(c,ph){jambes(c,ph,10,'#f07a86');corpsP(c,ph);const b=Math.sin(ph)*1.8;c.save();c.translate(b,0);
+  /* le chapeau pointu rayé, penché vers l'arrière */c.save();c.translate(-13,-31);c.rotate(.32);const P='M-11,2 L1,-30 L12,2 C5,5 -4,5 -11,2Z';fp(c,dl(c,-11,0,12,0,'#ff7ab8','#e0307e'),P);c.save();c.clip(new Path2D(P));for(const y of[-22,-12,-2])sp(c,'#ffd24a',4,`M-14,${y+4} L14,${y-4}`);c.restore();sp(c,'#ffffff88',1.6,'M-5,-4 L0,-22');RR(c,-12,-1,25,5,2.5,'#ffd24a');boule(c,'#5ae0ff',1,-31,4.4);c.restore();
+  /* la langue de belle-mère enroulée */c.save();c.translate(-38,-14);sp(c,'#ffd24a',4,'M0,0 L-6,0');c.lineCap='round';sp(c,TR,6.4,'M-6,0 C-12,0 -14,-6 -10,-9 C-6,-12 -2,-8 -5,-5');sp(c,'#5ae0ff',3.6,'M-6,0 C-12,0 -14,-6 -10,-9 C-6,-12 -2,-8 -5,-5');c.restore();c.restore()}
+/* la langue déroulée, quand il souffle */
+function langueT(c,k){c.save();c.translate(-38,-14);const L=10+44*k;c.lineCap='round';sp(c,TR,7,`M0,0 L${-L},${-2*k}`);sp(c,dl(c,0,0,-L,0,'#ffd24a','#5ae0ff','#ff5aa8'),4.6,`M0,0 L${-L},${-2*k}`);for(let i=1;i<4;i++)el(c,'#ffffffcc',-L*i/4,-2*k*i/4,1.4,1.4);el(c,'#ff5aa8',-L-2,-2*k,3.4,3.4);c.restore()}
+Object.assign(ANI,{fetard:[[-62,-70,112,108],8,(c,k)=>fetardD(c,k*T)]});
+DES.fetard=(c,e)=>{jeuA(c,'fetard',e.ph*(e.sou>0?1.6:.9));if(e.sou>0)langueT(c,Math.min(1,e.sou*3))};
+PERS.fetard=(c,d)=>d('fetard',0,-24,1.15);
+/* il marche, reprend son souffle, puis PROUUUT ! il fonce pendant un petit moment */
+function fetardB(e,o,dt,vs,f){if(e.out||e.att>0||e.pause>0){e.sou=0;return 0}
+  e.so=(e.so??rnd(.8,2))-dt;if(e.sou>0){e.sou-=dt;e.x-=e.v*(on('fetard')?2.4:1.6)*vs*f*dt;if(e.sou<=0)e.so=rnd(1.6,2.6)}
+  else if(e.so<0&&st==='jeu'){e.sou=.7;txt('Prouuut !',e.x,e.y-50,'#ffe066',15,1);bip(520,1040,.12,'sawtooth',.03)}
+  return 0}
+
+/* ---------- La gare du Nouvel An : un grand hall vitré, sa grande horloge qui va sonner minuit, ballons et fanions ---------- */
+function nouvelanD(c,Z,l){const X=bw+26,w=W-X+70,y=G-10,q=alea(41);
+  RR(c,X-40,y+2,w+80,14,3,dl(c,0,y+2,0,y+16,'#cbbfd9','#6e5c80'));R4(c,X-40,y,w+80,5,'#ffffff');
+  const bx=X+w*.18,bl=Math.max(160,w*.66),bh=124,top=y-bh,mx=bx+bl/2;
+  /* les murs de pierre claire, avec leurs pilastres dorés */RR(c,bx,top,bl,bh,3,dl(c,bx,0,bx+bl,0,'#f2e6d8','#d6c2b0','#ad9482'));for(let j=0;j<bh/14;j++)for(let i=0;i<bl/30;i++)if(q()>.65)RR(c,bx+i*30+(j%2)*15,top+3+j*14,28,12,1.6,q()>.5?'#ffffff33':'#6e4a5a22');
+  for(const k of[0,.25,.75,1]){const x=bx+bl*k-(k===1?14:k?7:0);RR(c,x,top,14,bh,2,dl(c,x,0,x+14,0,'#ffe79a','#d9a52a','#a8741a'))}
+  /* la grande verrière en arc au milieu, toute illuminée */{const aw=Math.min(bl*.42,190),ax=mx-aw/2,ay=y-62,ar=Math.min(aw*.56,62)/(aw*.56);halo(c,mx,ay+20,aw*.7,'#ffd98a','55');fp(c,'#7a5a3a',`M${ax-6},${y} L${ax-6},${ay} C${ax-6},${ay-aw*.62*ar} ${ax+aw+6},${ay-aw*.62*ar} ${ax+aw+6},${ay} L${ax+aw+6},${y}Z`);
+    fp(c,dl(c,0,ay-aw*.5,0,y,'#fff6c8','#ffc85a','#e0782a'),`M${ax},${y} L${ax},${ay} C${ax},${ay-aw*.56*ar} ${ax+aw},${ay-aw*.56*ar} ${ax+aw},${ay} L${ax+aw},${y}Z`);
+    for(let i=1;i<4;i++){const x=ax+aw*i/4;sp(c,'#7a5a3a',2.4,`M${x},${y} L${x},${ay-(i===2?aw*.42:aw*.36)*ar}`)}for(const Y of[ay,ay+24,ay+46])sp(c,'#7a5a3a',2.4,`M${ax},${Y} L${ax+aw},${Y}`);
+    for(let i=0;i<7;i++){const a=Math.PI+i*Math.PI/6;sp(c,'#7a5a3a',2,`M${mx},${ay} L${mx+Math.cos(a)*aw*.5},${ay+Math.sin(a)*aw*.42*ar}`)}
+    for(const[x,yy]of[[ax+aw*.2,ay+14],[ax+aw*.7,ay+46],[ax+aw*.4,ay-14]])el(c,'#ffffffaa',x,yy,4,7)}
+  /* deux petites portes de côté */for(const k of[.12,.88]){const x=bx+bl*k;RR(c,x-14,y-50,28,50,[14,14,1,1],'#5a2a4a');RR(c,x-11,y-47,22,47,[11,11,1,1],dl(c,0,y-47,0,y,'#ffe3a0','#e0904a'));sp(c,'#5a2a4a',2,`M${x},${y-46} L${x},${y}`)}
+  /* la corniche et le toit de cuivre vert */{RR(c,bx-14,top-10,bl+28,12,3,dl(c,0,top-10,0,top+2,'#ffe79a','#b8841e'));fp(c,dl(c,0,top-46,0,top-10,'#5ac8a8','#2f8a7a','#1f5a58'),`M${bx-8},${top-10} L${bx+18},${top-44} L${bx+bl-18},${top-44} L${bx+bl+8},${top-10}Z`);for(let x=bx+24;x<bx+bl-20;x+=16)sp(c,'#1f5a5888',2,`M${x},${top-42} L${x-(x-mx)*.08},${top-12}`);sp(c,'#ffffff55',2,`M${bx+20},${top-41} L${bx+bl-20},${top-41}`)}
+  /* la tour de l'horloge : minuit pile ! */{const tw=58,tx=mx-tw/2,ty=top-44,th=74;RR(c,tx,ty-th,tw,th,3,dl(c,tx,0,tx+tw,0,'#f2e6d8','#c9b2a0'));R4(c,tx,ty-th,4,th,'#d9a52a');R4(c,tx+tw-4,ty-th,4,th,'#d9a52a');
+    fp(c,dl(c,0,ty-th-58,0,ty-th,'#5ac8a8','#1f5a58'),`M${tx-8},${ty-th} C${tx-2},${ty-th-30} ${mx-10},${ty-th-44} ${mx},${ty-th-56} C${mx+10},${ty-th-44} ${tx+tw+2},${ty-th-30} ${tx+tw+8},${ty-th}Z`);sp(c,'#ffd24a',3,`M${mx},${ty-th-56} L${mx},${ty-th-74}`);c.save();c.translate(mx,ty-th-80);c.scale(1.2,1.2);fp(c,'#ffd24a','M0,-8 L2.4,-2.6 L8,-2.2 L3.6,1.4 L5,7 L0,4 L-5,7 L-3.6,1.4 L-8,-2.2 L-2.4,-2.6Z');c.restore();halo(c,mx,ty-th-80,26,'#fff0a0','99');
+    const cy=ty-th/2-2;halo(c,mx,cy,48,'#fff6c8','99');el(c,'#b8841e',mx,cy,25,25);el(c,'#fffbea',mx,cy,21,21);for(let i=0;i<12;i++){const a=i*T/12,r=i%3?17:15.5;el(c,'#3a1428',mx+Math.cos(a)*r,cy+Math.sin(a)*r,i%3?1:2,i%3?1:2)}
+    sp(c,'#3a1428',3.4,`M${mx},${cy+2} L${mx},${cy-13}`);sp(c,'#3a1428',2.2,`M${mx},${cy+2} L${mx+1},${cy-18}`);el(c,'#e0307e',mx,cy,2.6,2.6)}
+  /* les fanions de fête le long de la corniche */{const Y=top-4,k=Math.round(bl/18);c.lineCap='round';sp(c,'#3a2a4a',1.4,`M${bx-12},${Y} Q${mx},${Y+16} ${bx+bl+12},${Y}`);for(let i=0;i<=k;i++){const t=i/k,x=bx-12+t*(bl+24),yy=Y+16*4*t*(1-t)*.5*2*.5+((1-(2*t-1)**2)*8);fp(c,FXC[i%FXC.length],`M${x-6},${yy} L${x+6},${yy} L${x},${yy+12}Z`)}}
+  /* le panneau */{const t=l.ou||'',fw=Math.min(bl*.8,t.length*10.5+26),Y=top+22;RR(c,mx-fw/2,Y-12,fw,26,6,'#5a2a4a');RR(c,mx-fw/2+3,Y-9,fw-6,20,4,dl(c,0,Y-9,0,Y+11,'#3a2a7a','#1f1650'));for(const s of[-1,1])boule(c,'#ffd24a',mx+s*(fw/2-7),Y+1,2.2);c.font='14px "Bowlby One",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff3c0';c.fillText(t,mx,Y+1.6,fw-20)}
+  /* une grappe de ballons attachée à gauche */{const x=bx-Math.min(40,w*.13);c.lineCap='round';for(const[dx,dy,f]of[[-14,-118,'#ff5aa8'],[10,-128,'#ffd24a'],[-2,-148,'#5ae0ff'],[22,-104,'#9a7aff'],[-24,-96,'#7affa0']]){sp(c,'#ffffffaa',1.2,`M${x},${y-8} Q${x+dx*.5},${y+dy*.5} ${x+dx},${y+dy+14}`);fp(c,dl(c,x+dx-10,y+dy-14,x+dx+10,y+dy+14,cla(f,.35),f,fon(f,.25)),`M${x+dx},${y+dy+15} C${x+dx-15},${y+dy+8} ${x+dx-14},${y+dy-15} ${x+dx},${y+dy-15} C${x+dx+14},${y+dy-15} ${x+dx+15},${y+dy+8} ${x+dx},${y+dy+15}Z`);el(c,'#ffffffbb',x+dx-5,y+dy-6,3,5);fp(c,fon(f,.2),`M${x+dx-3},${y+dy+18} L${x+dx+3},${y+dy+18} L${x+dx},${y+dy+14}Z`)}RR(c,x-9,y-12,18,12,3,'#5a2a4a')}
+  /* la caisse de fusées et le seau de confettis à droite */{const x=bx+bl+22;if(x<W+30){RR(c,x-16,y-22,32,22,3,dl(c,0,y-22,0,y,'#d9905a','#8a4a26'));for(let i=0;i<4;i++){const fx=x-11+i*7.4,f=FXC[i];RR(c,fx-2.6,y-48+i%2*6,5.2,26,1.6,dl(c,fx-3,0,fx+3,0,cla(f,.3),f));fp(c,'#ffffff',`M${fx-3.4},${y-48+i%2*6} L${fx},${y-56+i%2*6} L${fx+3.4},${y-48+i%2*6}Z`)}}}
+  const lx=bx+bl+54;if(lx<W-6){halo(c,lx,y-112,70,'#ffd98a','88');sp(c,'#2a3048',5,`M${lx},${y} L${lx},${y-100}`);boule(c,'#fff0c0',lx,y-110,10);for(const[a,f]of[[-1,'#ff5aa8'],[1,'#5ae0ff']])sp(c,f,2.4,`M${lx},${y-92} Q${lx+a*16},${y-80} ${lx+a*10},${y-64}`)}}
+/* les décors de son coin de carte */
+Object.assign(PROP,{
+  fusees(c,i){RR(c,-16,-18,32,18,3,dl(c,0,-18,0,0,'#d9905a','#8a4a26'));for(let k=0;k<3;k++){const x=-9+k*9,f=FXC[(i+k)%FXC.length],h=26+k%2*8;RR(c,x-3,-18-h,6,h,2,dl(c,x-3,0,x+3,0,cla(f,.3),f));fp(c,'#ffffff',`M${x-4},${-18-h} L${x},${-27-h} L${x+4},${-18-h}Z`)}gerbeT(c,0,-74,20,FXC[i%FXC.length],.8)},
+  ballons(c,i){c.lineCap='round';for(const[dx,dy,f]of[[-10,-50,FXC[i%6]],[8,-58,FXC[(i+1)%6]],[0,-72,FXC[(i+2)%6]]]){sp(c,'#ffffffaa',1.2,`M0,0 L${dx},${dy+10}`);fp(c,dl(c,dx-8,dy-10,dx+8,dy+10,cla(f,.35),f,fon(f,.25)),`M${dx},${dy+11} C${dx-11},${dy+6} ${dx-10},${dy-11} ${dx},${dy-11} C${dx+10},${dy-11} ${dx+11},${dy+6} ${dx},${dy+11}Z`);el(c,'#ffffffbb',dx-3.4,dy-4,2,3.4)}RR(c,-6,-6,12,7,2,'#5a2a4a')}
+});
+
+/* ========== Les boss de la gare du Nouvel An (nouveaux, inventés pour elle) ========== */
+/* la Pie à paillettes, petit boss : elle adore ce qui brille. Masque de bal doré, tournée vers la gauche, pattes vers y 40 */
+function pieD(c,ph){const s=Math.sin(ph),q=Math.cos(ph),b=Math.abs(s)*2;
+  for(const[x,k]of[[10,1],[-12,-1]]){const a=s*k*7;sp(c,'#2a2438',3.6,`M${x},14 L${x+a*.5},30 L${x+a},39`);sp(c,'#2a2438',3,`M${x+a+5},39 L${x+a-9},39 M${x+a},39 L${x+a-6},35`)}
+  c.translate(0,-b);
+  /* la longue queue aux reflets bleus et verts */c.save();c.translate(26,-6);c.rotate(-.32+s*.05);fp(c,dl(c,0,-8,110,0,'#2a3a7a','#2f8a8a','#1a1a30'),'M0,-8 C30,-14 70,-16 108,-12 C116,-10 116,2 108,4 C70,8 30,8 0,8Z');sp(c,'#5ae0d0aa',2,'M10,-3 C40,-7 74,-8 104,-5');sp(c,'#1a1a30',1.6,'M14,4 C44,3 76,2 104,0');c.restore();
+  /* le corps noir et le ventre blanc */fp(c,dl(c,-10,-40,20,20,'#3a3450','#1d1828','#0c0a14'),'M-38,-20 C-40,4 -18,20 6,18 C30,16 40,2 34,-14 C28,-30 6,-38 -14,-36 C-28,-34 -36,-30 -38,-20Z');fp(c,dl(c,-30,-10,0,18,'#ffffff','#dfe4f0'),'M-34,-12 C-36,6 -20,17 -2,16 C6,15 2,6 -8,0 C-18,-6 -26,-10 -34,-12Z');
+  /* l'aile avec sa tache blanche et ses plumes bleutées */fp(c,dl(c,-6,-28,30,8,'#2f4a8a','#1d2a5a'),`M-12,-24 C6,-34 30,-24 40,${-6+s*3} C30,0 18,0 6,4 C-6,4 -18,-10 -12,-24Z`);fp(c,'#f4f6fc','M-8,-22 C2,-27 12,-25 16,-20 C10,-15 0,-14 -8,-22Z');for(const x of[14,22,30])sp(c,'#5ae0d0',1.6,`M${x},-12 L${x+6},${-4+s*2}`);
+  /* le collier de perles volé */for(let i=0;i<7;i++){const a=.6+i*.32;boule(c,i%2?'#ffd24a':'#fff6e0',-26+Math.cos(a)*14,-28+Math.sin(a)*12,2.6)}
+  /* la tête */c.save();c.translate(-34,-40);c.rotate(q*.06);c.scale(1.18,1.18);boule(c,'#1d1828',0,0,19,18);
+    fp(c,dl(c,-40,0,-14,0,'#5a5468','#2a2438'),'M-14,-5 C-26,-6 -38,-3 -44,1 C-36,4 -24,5 -14,5Z');sp(c,'#1a1424',1.4,'M-42,1 L-16,0');
+    /* le masque de bal doré à paillettes */fp(c,dl(c,-20,-12,14,10,'#fff0a0','#ffc83a','#d9920e'),'M-20,-6 C-16,-14 -6,-14 -2,-8 C2,-14 12,-14 16,-6 C18,2 12,8 4,6 C0,5 -2,2 -2,0 C-2,2 -6,6 -12,6 C-20,6 -24,2 -20,-6Z');for(const[x,yy]of[[-14,-8],[8,-10],[12,2],[-17,1],[2,-11]])el(c,'#ffffff',x,yy,1.3,1.3);
+    oe(c,-11,-3,4.4,1,-.4);oe(c,7,-4,5.2,1,-.4);fp(c,'#ff5aa8',`M14,-10 C22,-24 ${30+s*2},-26 ${34+s*3},-18 C28,-16 22,-12 16,-6Z`);fp(c,'#5ae0ff',`M15,-8 C26,-16 ${36+s*2},-12 ${38+s*3},-4 C30,-6 22,-5 16,-3Z`);c.restore()}
+/* le Paon des feux d'artifice, gros boss : sa roue éclate comme un bouquet final. Tourné vers la gauche, pattes vers y 60 */
+function paonD(c,ph){const s=Math.sin(ph),q=Math.cos(ph),r=Math.max(0,s);
+  /* la roue derrière lui : des plumes avec un œil qui brille comme un feu d'artifice */c.save();c.translate(26,-46);const n=13;for(let i=0;i<n;i++){const a=-Math.PI*.98+i*Math.PI*.96/(n-1)+s*.01*(i-6);c.save();c.rotate(a);
+    fp(c,dl(c,0,0,128,0,'#1f5a50','#2f9a7a','#5ac87a'),'M6,-7 C40,-12 90,-20 122,-14 C134,-10 134,10 122,14 C90,20 40,12 6,7Z');for(let j=0;j<6;j++)sp(c,'#9affc855',1.4,`M${30+j*15},-6 L${36+j*15},0 L${30+j*15},6`);
+    const g=.5+.5*Math.sin(ph*2+i);c.save();c.globalCompositeOperation='lighter';halo(c,112,0,30,FXC[i%FXC.length],g>.5?'aa':'55');c.restore();el(c,'#ffd24a',112,0,14,11);el(c,'#2fb8a0',112,0,10,8);el(c,FXC[i%FXC.length],112,0,6.6,5.4);el(c,'#1a1440',113,0,3.6,3);el(c,'#ffffffcc',109,-2,1.6,1.6);c.restore()}c.restore();
+  /* les pattes */for(const[x,k]of[[14,1],[-10,-1]]){const a=s*k*4;sp(c,'#8a7a9a',5.4,`M${x},26 L${x+a*.5},46 L${x+a},59`);sp(c,'#8a7a9a',4,`M${x+a+7},60 L${x+a-13},60 M${x+a},60 L${x+a-9},54`)}
+  /* le corps bleu roi */fp(c,dl(c,-30,-60,40,30,'#4a8aff','#2a4ad0','#18248a'),'M-34,-40 C-44,-10 -30,28 4,30 C36,32 52,8 46,-16 C40,-40 18,-54 -6,-56 C-20,-56 -30,-50 -34,-40Z');
+  /* l'aile dorée en écailles */fp(c,dl(c,-4,-40,44,20,'#ffe08a','#d9a52a','#8a5a14'),`M-6,-36 C14,-46 40,-30 48,${-4+s*3} C40,12 22,18 6,16 C-8,14 -16,-20 -6,-36Z`);for(let j=0;j<3;j++)for(let i=0;i<3;i++)fp(c,'#fff0b088',`M${4+i*12+j*4},${-26+j*12} q6,8 12,0`);
+  /* le cou, long et chatoyant */fp(c,dl(c,-56,-120,-6,-30,'#6ac8ff','#2a6ae0','#1f3ab0'),`M-40,-40 C-48,-70 ${-56+q*2},-94 ${-52+q*2},-114 L${-18+q*2},-114 C${-20+q*2},-92 -10,-66 2,-48Z`);sp(c,'#9adcff88',3,`M-34,-50 C-40,-72 ${-46+q*2},-94 ${-42+q*2},-110`);for(let i=0;i<5;i++)fp(c,'#3ae0c066',`M${-36-i*2+q*2},${-56-i*12} q8,6 16,0`);
+  /* la tête et sa crête de fusées */c.save();c.translate(-36+q*2,-122);c.rotate(-r*.06);for(const[a,l]of[[-.5,34],[-.15,42],[.22,34]]){c.save();c.rotate(a);sp(c,'#1f2a6a',2.6,`M0,-14 L0,${-14-l}`);c.save();c.globalCompositeOperation='lighter';halo(c,0,-16-l,18,'#ffd24a','ee');c.restore();for(let i=0;i<8;i++){const t=i*T/8+r;el(c,i%2?'#ffffff':'#ffd24a',Math.cos(t)*7.5,-16-l+Math.sin(t)*7.5,2.2,2.2)}el(c,'#fff6c0',0,-16-l,3.6,3.6);c.restore()}
+    boule(c,'#3a7aff',0,0,22,20);fp(c,'#ffffff','M-18,-8 C-13,-15 -3,-14 2,-8 C-3,-4 -13,-3 -18,-8Z');fp(c,'#ffffff','M-15,8 C-8,5 3,6 5,11 C-3,14 -10,13 -15,8Z');
+    fp(c,dl(c,-40,0,-16,0,'#fff3dc','#c9a080'),'M-17,-4 C-28,-4 -38,0 -41,4 C-31,7 -23,7 -16,5Z');sp(c,'#8a6a50',1.4,'M-39,4 L-18,2');oe(c,-8,-8,7,1,-.35);sp(c,'#1a1440',3,`M-18,${-17+r*3} L2,-15`);c.restore();
+  /* le nœud papillon de soirée */fp(c,'#e0307e','M-28,-50 L-40,-58 L-40,-42Z M-28,-50 L-16,-58 L-16,-42Z');el(c,'#a8164e',-28,-50,3.6,4)}
+Object.assign(ANI,{pie:[[-90,-70,240,116],8,(c,k)=>pieD(c,k*T),{e:.9}],paon:[[-120,-200,286,266],8,(c,k)=>paonD(c,k*T),{e:.8}]});
+DES.pie=(c,e)=>jeuA(c,'pie',e.ph*1.2);DES.paon=(c,e)=>jeuA(c,'paon',e.ph*.9);
+/* leurs projectiles : une boule de cotillons et une petite fusée */
+Object.assign(PRX,{
+  cotillon(c){for(let i=0;i<9;i++){const a=i*T/9;c.lineCap='round';sp(c,FXC[i%6],3.4,`M${Math.cos(a)*6},${Math.sin(a)*6} q${Math.cos(a+1)*8},${Math.sin(a+1)*8} ${Math.cos(a)*18},${Math.sin(a)*18}`)}boule(c,'#ffd24a',0,0,9);el(c,'#ffffffaa',-3,-3,2.6,2)},
+  fusee(c){fp(c,dl(c,0,-8,0,8,'#ff7ab8','#e0307e'),'M-16,-7 L10,-7 L10,7 L-16,7Z');fp(c,'#ffd24a','M10,-8 L22,0 L10,8Z');for(const x of[-10,-2,6])R4(c,x,-7,3,14,'#ffffff88');fp(c,'#5ae0ff','M-16,-7 L-24,-14 L-20,0 L-24,14 L-16,7Z');halo(c,-28,0,14,'#ffd24a','cc');for(let i=0;i<5;i++)el(c,'#fff3c0',-30-i*5,(i%2?3:-3),2-i*.3,2-i*.3)}
+});
+Object.assign(PRC,{cotillon:['#ff5aa8','#ffd24a','#5ae0ff'],fusee:['#ffd24a','#ff7ab8','#fff3c0']});
 /* ========== TRAIN DE NUIT : la carte de la ligne ========== */
 /* Une gare = un arrêt sur la ligne, de bas en haut. Deux gares mystère attendent toujours tout en haut.
    Dans GARES, ca : [sol, clair, foncé, [décors de PROP]] donne sa couleur au coin de la gare sur la carte. Sans ca, les couleurs viennent de CIEL */
@@ -3073,6 +3187,36 @@ $('tdb').onclick=()=>{initA();sfx('clic');listeM(1)};
 $('lga').onclick=e=>{if(e.target.closest('button')){initA();sfx('clic');ligneT()}};
 /* la carte du Train de nuit dans la page Modes */
 function listeGares(ok){const n=GARES.length;$('lga').innerHTML=(trainPret()?`<p>${ETO(1)} ${etT()} / ${3*n} · ${pl(n,'gare')}</p>`:`<div class="dep"><b>Départ samedi</b><span>${quandT()}</span></div>`)+`<button class="go"${ok?'':' disabled'}>${ok?'Voir la ligne':'Finis le niveau 12'}</button>`}
+/* ========== L'INDICE (mise à jour 3 sur 4, 26 décembre 2026) ==========
+   En haut de la carte du monde 5, le prochain monde montre son vrai décor en couleurs, et son véhicule.
+   Le monde reste fermé, sans nom ni lieu écrits. Au 4e passage, retirer ce fichier : MD prend le relais. */
+TEASE={
+  fond(c,w,h){const o=toile2(Math.ceil(w*2),Math.ceil(h*2)),a=o.getContext('2d');a.scale(2,2);const q=alea(71);
+    /* le ciel du matin, chaud et humide */let g=a.createLinearGradient(0,0,0,h);g.addColorStop(0,'#7fd0c8');g.addColorStop(.45,'#cfeeb0');g.addColorStop(.75,'#ffe6a0');g.addColorStop(1,'#9fd88a');a.fillStyle=g;a.fillRect(0,0,w,h);
+    halo(a,w*.7,h*.22,170,'#fff6c8','cc');boule(a,'#fff3b0',w*.7,h*.22,26);
+    /* les rayons du soleil */a.save();a.globalAlpha=.16;for(let i=0;i<7;i++){const x=w*.7,y=h*.22,t=1.7+i*.24;a.fillStyle='#fffbe0';a.beginPath();a.moveTo(x,y);a.lineTo(x+Math.cos(t)*900,y+Math.sin(t)*900);a.lineTo(x+Math.cos(t+.08)*900,y+Math.sin(t+.08)*900);a.fill()}a.restore();
+    /* les montagnes vertes au loin */for(const[f,y0,hh,k]of[['#7ab8a0',h*.5,h*.3,3],['#4f9a7a',h*.6,h*.26,4]]){a.fillStyle=f;a.beginPath();a.moveTo(0,h);for(let x=0;x<=w;x+=8)a.lineTo(x,y0-hh*(.5+.5*Math.sin(x/w*T*k*.5+k))*(.7+.3*Math.sin(x/37+k)));a.lineTo(w,h);a.fill()}
+    /* la cascade qui tombe de la montagne */{const x=w*.24,y=h*.36;fp(a,dl(a,x-14,0,x+14,0,'#dff6ff','#8fd8f2','#dff6ff'),`M${x-10},${y} C${x-12},${y+60} ${x-16},${h*.62} ${x-20},${h*.72} L${x+20},${h*.72} C${x+14},${h*.62} ${x+10},${y+60} ${x+10},${y}Z`);for(let i=0;i<5;i++)sp(a,'#ffffffaa',1.6,`M${x-6+i*3},${y+6} L${x-10+i*5},${h*.7}`);for(let i=0;i<6;i++)el(a,'#ffffffcc',x-20+i*8,h*.72,9,5)}
+    /* le temple en escalier, doré par le soleil */{const x=w*.56,y=h*.74,s=Math.min(1.2,w/400);a.save();a.translate(x,y);a.scale(s,s);for(let i=0;i<5;i++){const L=150-i*26,H=20;RR(a,-L/2,-H*(i+1),L,H+1,2,dl(a,-L/2,0,L/2,0,'#e8c870','#c9a050','#8a6a3a'));R4(a,-L/2,-H*(i+1),L,3,'#ffe9a066');for(let j=0;j<L/18;j++)R4(a,-L/2+4+j*18,-H*(i+1)+9,12,2,'#6a4a2a55')}
+      RR(a,-18,-140,36,40,3,dl(a,-18,0,18,0,'#ffe08a','#c9a050'));fp(a,'#3a2a1a','M-9,-100 L-9,-122 C-9,-130 9,-130 9,-122 L9,-100Z');halo(a,0,-116,26,'#ffd24a','aa');fp(a,'#ffd24a','M-24,-140 L0,-156 L24,-140Z');R4(a,-4,-100,8,100,'#8a6a3a55');
+      for(const s2 of[-1,1])for(let i=0;i<4;i++){a.save();a.translate(s2*(70-i*14),-18-i*22);a.lineCap='round';sp(a,'#3f8a3a',2.4,`M0,0 q${s2*6},10 ${s2*2},22`);a.restore()}a.restore()}
+    /* la canopée : de grosses touffes d'arbres */for(const[f,y0,r]of[['#2f8a4a',h*.78,34],['#1f6a3a',h*.88,40]])for(let x=-20;x<w+40;x+=r*1.25){const rr=r*(.8+q()*.4),X=x+q()*16,Y=y0+q()*10;boule(a,f,X,Y,rr,rr*.85);el(a,'#7fd86a55',X-rr*.3,Y-rr*.35,rr*.4,rr*.25)}
+    /* les grands arbres à lianes des deux côtés */for(const[x,s2]of[[w*.06,1],[w*.95,-1]]){RR(a,x-12,h*.2,24,h,6,dl(a,x-12,0,x+12,0,'#8a5a3a','#5a3a22'));for(const[dx,dy,r]of[[0,h*.14,62],[s2*50,h*.2,46],[-s2*30,h*.08,44]]){boule(a,'#2a8a44',x+dx,dy,r,r*.8);for(let i=0;i<5;i++)el(a,i%2?'#4fbe5a88':'#1f6a3a66',x+dx+Math.cos(i*1.3)*r*.5,dy+Math.sin(i*1.3)*r*.4,r*.28,r*.2)}for(let i=0;i<3;i++){a.lineCap='round';sp(a,'#4a7a2a',3,`M${x+s2*(20+i*26)},${h*.24} q${s2*10},${h*.2} ${-s2*4},${h*.42}`);for(let j=1;j<5;j++)el(a,'#5fbe4a',x+s2*(20+i*26)+s2*(j%2?6:-2),h*.24+j*h*.09,5,3)}}
+    /* des fleurs rouges et des papillons */for(let i=0;i<7;i++){const x=w*(.1+i*.13)+q()*20,y=h*(.86+q()*.08);for(let k=0;k<5;k++){const t=k*T/5;el(a,'#ff4a6a',x+Math.cos(t)*5,y+Math.sin(t)*5,4,4)}el(a,'#ffd24a',x,y,2.4,2.4)}
+    for(const[x,y,f]of[[w*.38,h*.5,'#ff9a2e'],[w*.8,h*.58,'#4ad8ff']]){fp(a,f,`M${x},${y} C${x-10},${y-10} ${x-14},${y+2} ${x},${y+2} C${x+14},${y+2} ${x+10},${y-10} ${x},${y}Z`)}
+    /* le bas s'efface tout doucement dans la carte */a.setTransform(1,0,0,1,0,0);a.globalCompositeOperation='destination-in';g=a.createLinearGradient(0,o.height-140,0,o.height);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');a.fillStyle=g;a.fillRect(0,0,o.width,o.height);
+    c.drawImage(o,0,0,w,h);o.width=1},
+  /* un petit hydravion jaune et vert, centré, ses flotteurs vers y 50 */
+  veh(c){c.save();c.translate(0,-6);
+    for(const x of[-36,40]){sp(c,'#5a6a7a',4,`M${x},40 L${x-6},18`)}RR(c,-80,40,170,14,7,dl(c,0,40,0,54,'#ffffff','#c9d2dc'));fp(c,'#e0303e','M88,44 L100,47 L88,50Z');
+    fp(c,dl(c,0,-14,0,30,'#ffe066','#f2b21e','#c9860c'),'M-78,4 C-74,-14 -40,-18 10,-16 C50,-14 78,-10 92,-4 C96,8 84,20 60,22 C20,26 -40,26 -66,20 C-78,18 -82,12 -78,4Z');
+    fp(c,dl(c,0,-30,0,0,'#5fd06a','#2f9a4f'),'M58,-8 L74,-54 L92,-54 L94,-6Z');R4(c,76,-48,14,6,'#ffffff88');
+    RR(c,-40,-38,140,12,6,dl(c,0,-38,0,-26,'#5fd06a','#2f8a44'));sp(c,'#5a6a7a',3,'M-20,-26 L-14,-14 M60,-26 L54,-14');
+    fp(c,dl(c,0,-14,0,6,'#bfe8ff','#5ab8e0'),'M-30,-14 C-24,-26 6,-26 14,-14Z');sp(c,'#c9860c',2,'M-8,-24 L-8,-14');
+    R4(c,-60,6,140,5,'#2f9a4f');for(const x of[-44,-6,32])el(c,'#ffffffcc',x,-2,4,4);
+    el(c,'#8a8a9a',-82,4,6,10);for(const k of[-1,1]){c.save();c.translate(-86,4);c.rotate(k*.25+(calm?0:tps*14));fp(c,'#3a3a4a','M0,-3 L-4,-30 L4,-30 L0,3Z');c.restore()}boule(c,'#e0303e',-88,4,5);
+    c.restore()}
+};
 /* ---------- Boucle ---------- */
 let av=0;
 let lent=0,nim=0;
